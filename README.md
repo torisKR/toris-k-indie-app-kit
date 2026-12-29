@@ -171,6 +171,18 @@ python -B skills/pricing-scenario/scripts/generate_workbook.py --input skills/pr
 손익분기 불가능(`N/A`)과 실제 0을 구분합니다. 워크북의 계산 캐시와
 실제 편집 후 재계산은 별도 검수합니다.
 
+한국어 콘텐츠 달력 실습(표준 라이브러리, stdout만):
+
+```sh
+python -B skills/marketing-content/scripts/generate_calendar.py --input skills/marketing-content/assets/calendar-input.json --output json
+```
+
+[가상 입력](skills/marketing-content/assets/calendar-input.json)에서 한국 날짜와
+채널별 요일, 초안 사용을 허용한 실제 주장 문구만 재사용합니다. 합성 예시는
+7일 범위·4개 채널·3개 활동일·8개 초안 후보이며 실제 게시나 성과가
+아닙니다. 미검토 주장 원문을 출력하지 않고 실제 `publication_approved=false`를
+유지합니다. [실행 계약·검수 방법](skills/marketing-content/references/calendar.md).
+
 DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
 경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)
 (`python-docx==1.2.0`, `python-pptx==1.0.2`, `reportlab==4.4.10`)을
