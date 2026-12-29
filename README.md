@@ -118,6 +118,23 @@ python -B skills/launch-ops-support/scripts/fingerprint_artifact.py --artifact s
 stdout 초안만 생성합니다.
 [바이트 기록 계약 및 실제 예제](skills/launch-ops-support/references/artifact-fingerprint.md).
 
+### 관측 문의 기반 FAQ 검토 계획
+
+한 앱/타깃/버전의 비식별 범주별 집계와 FAQ 상태 선언으로 실제
+고객 응답이 아닌 한국어 내부 검토 큐와 최소 확인 항목을 만듭니다.
+
+```sh
+python -B skills/launch-ops-support/scripts/plan_support_faq.py --input skills/launch-ops-support/assets/support-faq-input.json --output json
+```
+
+[검토 필요 가상 입력](skills/launch-ops-support/assets/support-faq-input.json)은
+제공 범주 7/12·문의 40건·미해결 13건·검토 항목 5건으로 exit 1입니다.
+[검토 항목 없는 가상 입력](skills/launch-ops-support/assets/support-faq-no-review.json)은
+제공 문의 5건, 큐 0건으로 exit 0입니다. 미제공 범주를 0으로 채우지
+않으며 지원 해결/심각도/기한·실제 FAQ 검증이나 고객 답변·환불·복구/
+삭제·게시·계정 작업을 하지 않습니다.
+[한국어 내부 검토·안전한 FAQ 조사 계약](skills/launch-ops-support/references/support-faq-planning.md).
+
 ## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한

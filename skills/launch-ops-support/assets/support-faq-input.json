@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "release": {"app":"orbit-garden","target":"ios","version":"0.1.0"},
+  "window": {"timezone":"Asia/Seoul","start_date":"2027-01-04","end_date":"2027-01-10"},
+  "rows": [
+    {"category":"startup-crash","inquiry_count":12,"unresolved_count":4,"faq_state":"missing"},
+    {"category":"game-progress","inquiry_count":8,"unresolved_count":6,"faq_state":"published"},
+    {"category":"purchase-billing","inquiry_count":6,"unresolved_count":2,"faq_state":"unknown"},
+    {"category":"feature-howto","inquiry_count":10,"unresolved_count":0,"faq_state":"published"},
+    {"category":"privacy-request","inquiry_count":1,"unresolved_count":1,"faq_state":"draft"},
+    {"category":"accessibility","inquiry_count":0,"unresolved_count":0,"faq_state":"unknown"},
+    {"category":"data-loss","inquiry_count":3,"unresolved_count":0,"faq_state":"draft"}
+  ]
+}
