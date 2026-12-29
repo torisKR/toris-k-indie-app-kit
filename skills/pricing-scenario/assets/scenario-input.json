@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "period": "Synthetic planning month (not actual sales)",
+  "scenarios": [
+    {"name": "Conservative", "visitors": 12000, "conversion_bp": 100, "price_krw": 3900, "variable_cost_krw": 500, "fee_bp": 1500, "fixed_cost_krw": 600000},
+    {"name": "Base scenario", "visitors": 20000, "conversion_bp": 150, "price_krw": 4900, "variable_cost_krw": 600, "fee_bp": 1700, "fixed_cost_krw": 600000},
+    {"name": "Lower price only", "visitors": 20000, "conversion_bp": 150, "price_krw": 3500, "variable_cost_krw": 600, "fee_bp": 1700, "fixed_cost_krw": 600000},
+    {"name": "Higher price and lower conversion", "visitors": 20000, "conversion_bp": 100, "price_krw": 6900, "variable_cost_krw": 600, "fee_bp": 1700, "fixed_cost_krw": 600000},
+    {"name": "Zero conversion", "visitors": 10000, "conversion_bp": 0, "price_krw": 4900, "variable_cost_krw": 600, "fee_bp": 1700, "fixed_cost_krw": 600000},
+    {"name": "Zero unit margin", "visitors": 10000, "conversion_bp": 100, "price_krw": 1000, "variable_cost_krw": 950, "fee_bp": 500, "fixed_cost_krw": 100000},
+    {"name": "Free price with variable cost", "visitors": 5000, "conversion_bp": 100, "price_krw": 0, "variable_cost_krw": 200, "fee_bp": 0, "fixed_cost_krw": 0}
+  ]
+}
