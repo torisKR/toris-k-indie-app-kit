@@ -79,6 +79,12 @@ test_evidence_missing
 5. `check`로 선언과 파일을 검사하고 `plan`으로 남은 사람이 확인할 단계를 정리합니다.
 6. 각 타깃의 **store_readiness**: 현재 공식 개발자 계정·필수 시험·검증/배포·권리 조건 검토. **publication**: 실제 서명 빌드·정책·스토어 정보·인간 승인 검토. **transfer**: 실제 이전 필요 시 두 계정의 공식 자격·정산·권리 등을 별도로 확인. 모든 조건은 수동이며 테스트나 계정 요건을 회피하기 위한 이전 방법은 제공하지 않습니다.
 
+특정 앱·버전·타깃의 운영 기록까지 관리하려면 별도의 읽기 전용
+[`launch-checklist`](LAUNCH_CHECKLIST.md) 명령을 사용합니다. 지원·개인정보·
+릴리스 노트·관찰·장애·복구·리뷰의 선언과 명시 경로를 추가로 확인하며
+전역 check/plan의 finding·계약은 그대로 유지합니다. 외부 출시/이전
+승인은 항상 별도 수동 게이트입니다.
+
 ## 5. CI 하네스
 
 `.github/workflows/ci.yml`은 공식 checkout/setup-python Action을 커밋 SHA에 고정하고, read-only contents 권한과 retained credential 비활성화, 비밀/배포 없는 실제 CLI 하네스만 실행합니다. Pull request, main push, workflow_dispatch의 Ubuntu/Windows/macOS native matrix를 정의합니다. 설치되는 외부 Python 패키지는 없습니다. 호스팅된 CI의 성공 여부는 실제 각 job 결과를 확인해야 합니다.

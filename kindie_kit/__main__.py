@@ -226,8 +226,8 @@ def inspect_relative(root, relative, final_type):
     return full, st
 
 
-def read_manifest(root, relative):
-    relative = portable_path(relative, "--manifest")
+def read_json_manifest(root, relative, option):
+    relative = portable_path(relative, option)
     path, st = inspect_relative(root, relative, "file")
     if st is None:
         raise InvalidInput("manifest file does not exist")
@@ -259,7 +259,11 @@ def read_manifest(root, relative):
         raise
     except (ValueError, UnicodeError, RecursionError):
         raise InvalidInput("manifest must be valid UTF-8 JSON") from None
-    return parse_manifest(obj)
+    return obj
+
+
+def read_manifest(root, relative):
+    return parse_manifest(read_json_manifest(root, relative, "--manifest"))
 
 
 def make_report(command, root, apps):
@@ -373,8 +377,8 @@ def as_text(report):
     return "\n".join(lines) + "\n"
 
 
-class _SingleScaffoldOption(argparse.Action):
-    """Refuse repeated write-destination or other single-value options."""
+class _SingleOption(argparse.Action):
+    """Refuse repeated options in commands with explicit single-value inputs."""
 
     def __call__(self, parser, namespace, values, option_string=None):
         if getattr(namespace, self.dest, None) is not None:
@@ -431,6 +435,11 @@ def _scaffold_cli(args):
 
 
 def main(argv=None):
+    actual_argv = sys.argv[1:] if argv is None else list(argv)
+    # The parser's root usage is part of previous commands' diagnostics.
+    # Keep its original command list for an explicit old command; advertise
+    # the new command in root help and all other root invocations.
+    legacy_command = bool(actual_argv and actual_argv[0] in {"check", "plan", "scaffold"})
     parser = argparse.ArgumentParser(
         prog="python -B -m kindie_kit",
         description="Offline declaration checks and explicit local web-prototype scaffolding.",
@@ -447,22 +456,38 @@ def main(argv=None):
         child.add_argument("--output", choices=("text", "json"), default="text")
     create = sub.add_parser("scaffold", allow_abbrev=False,
                             help="Plan or explicitly create a new local web prototype")
-    create.add_argument("--workspace", action=_SingleScaffoldOption, required=True,
+    create.add_argument("--workspace", action=_SingleOption, required=True,
                         help="Explicit trusted existing workspace")
-    create.add_argument("--destination", action=_SingleScaffoldOption, required=True,
+    create.add_argument("--destination", action=_SingleOption, required=True,
                         help="New relative directory; its parent must already exist")
-    create.add_argument("--kind", action=_SingleScaffoldOption, choices=sorted(APP_KINDS), required=True)
-    create.add_argument("--name", action=_SingleScaffoldOption, required=True,
+    create.add_argument("--kind", action=_SingleOption, choices=sorted(APP_KINDS), required=True)
+    create.add_argument("--name", action=_SingleOption, required=True,
                         help="Prototype display name")
     create.add_argument("--target", action="append", choices=sorted(TARGETS), required=True,
                         help="Intended future native target; repeat for two targets")
     create.add_argument("--apply", action="count", default=0,
                         help="Actually create the absent destination (default: dry-run)")
-    create.add_argument("--output", action=_SingleScaffoldOption, choices=("text", "json"),
+    create.add_argument("--output", action=_SingleOption, choices=("text", "json"),
                         help="Report format (default: text)")
-    args = parser.parse_args(argv)
+    if not legacy_command:
+        checklist = sub.add_parser(
+            "launch-checklist", allow_abbrev=False,
+            help="Review one release's local operational evidence declarations",
+        )
+        checklist.add_argument("--workspace", action=_SingleOption, required=True,
+                               help="Explicit trusted existing workspace")
+        checklist.add_argument("--manifest", action=_SingleOption, required=True,
+                               help="Relative path to the existing app manifest")
+        checklist.add_argument("--checklist", action=_SingleOption, required=True,
+                               help="Relative path to a launch checklist JSON manifest")
+        checklist.add_argument("--output", action=_SingleOption, choices=("text", "json"),
+                               help="Report format (default: text)")
+    args = parser.parse_args(actual_argv)
     if args.command == "scaffold":
         return _scaffold_cli(args)
+    if args.command == "launch-checklist":
+        from . import launch_checklist
+        return launch_checklist.run(args, sys.modules[__name__])
     try:
         root = workspace_directory(args.workspace)
         apps = read_manifest(root, args.manifest)

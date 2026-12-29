@@ -16,6 +16,28 @@ description: 앱·게임 출시 운영 표준절차(SOP), 체크리스트·런�
 
 구체 예시는 [출시 런북](references/example-launch-runbook.md)을 참고한다.
 
+## 특정 릴리스의 로컬 운영 기록 관리
+
+K-Indie App Kit 저장소가 실제로 준비되어 있다면
+[운영 체크리스트 계약](../../docs/LAUNCH_CHECKLIST.md)을 사용한다.
+기존 앱 manifest와 별도 운영 JSON에서 실제 앱 slug·버전·타깃 하나를
+정확히 선택한다. 합성 예시는 다음과 같으며 실제 프로젝트가 아니고
+exit 1이 정상이다.
+
+```sh
+python -B -m kindie_kit launch-checklist --workspace examples/workspace --manifest manifest.json --checklist launch-checklist.json --output json
+```
+
+지원·개인정보 검토·릴리스 노트·관찰 계획·장애 대응·복구 계획·
+리뷰 기록 각각의 상태는 pending/blocked/recorded로 선언한다.
+실제 사람이 작성한 기록 경로만 사용한다. 내용이 확인되기 전에는
+recorded로 바꾸지 않는다. 로컬 에셋/테스트 finding과 운영 finding은
+구별하여 설명하고 경로 존재를 진위/최신성/권리 검증으로 해석하지 않는다.
+잘못된 입력/다른 버전은 exit 2로 거부한다. exit 0이어도
+release_approved=false이고 스토어/게시/이전 수동 게이트는 모두
+남는다. 실제 출시, 이전, 복구 및 외부 안내는 별도 사용자 승인과
+최신 공식 정책 확인이 필요한 작업으로 둔다.
+
 ## 고객지원 FAQ
 
 질문을 고객의 문제, 필요한 확인 정보, 가능한 해결책, 다음 행동으로 작성한다. 비밀번호·결제정보·개인 식별자를 요구하지 않는다. 공개 이슈는 재현에 필요한 최소 정보만 받는다. 답변할 수 없는 환불/결제/보상·개인정보 삭제·계정 액세스 정책은 확인된 공식 문구/담당자 경로만 제공하고 확정되지 않은 약속을 하지 않는다.
