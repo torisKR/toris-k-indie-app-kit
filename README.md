@@ -100,6 +100,24 @@ python -B -m kindie_kit launch-checklist --workspace examples/workspace --manife
 
 [운영 체크리스트 계약 및 실습](docs/LAUNCH_CHECKLIST.md).
 
+### 출시 후보 산출물 바이트 기록 초안
+
+한 실제 로컬 빌드의 사람이 선언한 식별 정보와 읽은 바이트 수 및
+SHA-256을 구분하여 기록합니다. 아래 109바이트
+[합성 텍스트](skills/launch-ops-support/assets/artifact-synthetic.txt)는
+실제 실행 파일·APK/AAB/IPA가 아닙니다.
+
+```sh
+python -B skills/launch-ops-support/scripts/fingerprint_artifact.py --artifact skills/launch-ops-support/assets/artifact-synthetic.txt --app orbit-garden --target ios --version 0.1.0 --build-id 12.1 --source-commit 0123456789abcdef0123456789abcdef01234567 --recorded-at 2027-01-04T00:30:00Z --output json
+```
+
+신뢰할 수 있는 별도 기준값을 `--expect-sha256`, `--expect-bytes`로
+비교할 수 있고 불일치는 exit 1입니다. 지정 파일 한 개의 크기 및 해시
+기록만 제공하며 선언 정보·패키지/서명·실제 테스트·스토어 제출이나
+출시 승인을 검증하지 않습니다. 기존 체크리스트/manifest 수정 없이
+stdout 초안만 생성합니다.
+[바이트 기록 계약 및 실제 예제](skills/launch-ops-support/references/artifact-fingerprint.md).
+
 ## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한

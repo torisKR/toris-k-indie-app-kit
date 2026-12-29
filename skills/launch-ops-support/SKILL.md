@@ -38,6 +38,24 @@ release_approved=false이고 스토어/게시/이전 수동 게이트는 모두
 남는다. 실제 출시, 이전, 복구 및 외부 안내는 별도 사용자 승인과
 최신 공식 정책 확인이 필요한 작업으로 둔다.
 
+## 출시 후보 바이트 기록 초안 (선택)
+
+기존 체크리스트의 사람 선언·근거 파일 존재와 달리 직접 선택한 한
+로컬 산출물의 바이트와 SHA-256만 별도로 기록하려면
+[산출물 지문 계약](references/artifact-fingerprint.md)을 사용합니다.
+[텍스트 합성 입력](assets/artifact-synthetic.txt)은 실제 빌드가 아닙니다.
+
+```sh
+python -B skills/launch-ops-support/scripts/fingerprint_artifact.py --artifact skills/launch-ops-support/assets/artifact-synthetic.txt --app orbit-garden --target ios --version 0.1.0 --build-id 12.1 --source-commit 0123456789abcdef0123456789abcdef01234567 --recorded-at 2027-01-04T00:30:00Z --output json
+```
+
+선언된 앱/타깃/버전/빌드 번호/커밋/시각은 검증되지 않으며, 실제 파일
+바이트와 분리합니다. 신뢰할 수 있는 별도 기준 해시/크기를 선택적으로
+지정하고 불일치 시 exit 1을 확인합니다. 일치나 지문 생성 자체가
+소스·서명·테스트·실제 스토어 제출 검증 또는 출시 승인이라는 뜻이
+아닙니다. 경로/내용 출력이나 빌드·외부 업로드·실제 운영 기록 상태
+변경 없이 stdout 초안만 제공하고 사람이 근거를 검토합니다.
+
 ## 고객지원 FAQ
 
 질문을 고객의 문제, 필요한 확인 정보, 가능한 해결책, 다음 행동으로 작성한다. 비밀번호·결제정보·개인 식별자를 요구하지 않는다. 공개 이슈는 재현에 필요한 최소 정보만 받는다. 답변할 수 없는 환불/결제/보상·개인정보 삭제·계정 액세스 정책은 확인된 공식 문구/담당자 경로만 제공하고 확정되지 않은 약속을 하지 않는다.
