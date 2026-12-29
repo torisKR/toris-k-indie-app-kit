@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>@@APP_NAME@@</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/icon.svg" alt="" width="64" height="64">
+      <div><p class="kicker">생산성 · WEB PROTOTYPE</p><h1>@@APP_NAME@@</h1></div>
+    </header>
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">오늘 할 일</h2>
+      <p class="hint">작은 목표를 추가하고 완료 여부를 기록해 보세요.</p>
+      <form id="task-form">
+        <label for="task-input">할 일 (80자 이하)</label>
+        <div class="form-row">
+          <input id="task-input" type="text" maxlength="80" required autocomplete="off" placeholder="예: 프로토타입 테스트">
+          <button type="submit">추가</button>
+        </div>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="list-heading">
+      <div class="toolbar">
+        <h2 id="list-heading">내 목록</h2>
+        <button id="clear-completed" class="secondary" type="button" disabled>완료 항목 삭제</button>
+      </div>
+      <p id="task-status" class="status" role="status" aria-live="polite">완료 0 / 0</p>
+      <p id="empty" class="empty">할 일이 아직 없어요.</p>
+      <ul id="task-list" class="task-list" aria-label="할 일 목록"></ul>
+    </section>
+    <footer>이 웹 프로토타입은 현재 페이지에서만 데이터를 유지합니다. 새로고침하면 초기화되며 외부 서비스 또는 계정에 연결하지 않습니다.</footer>
+  </main>
+</body>
+</html>
