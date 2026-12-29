@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "release": {"app":"orbit-garden","target":"ios","version":"0.1.0"},
+  "window": {"timezone":"Asia/Seoul","start_date":"2027-01-04","end_date":"2027-01-10"},
+  "rows": [
+    {"category":"feature-howto","inquiry_count":3,"unresolved_count":0,"faq_state":"published"},
+    {"category":"startup-crash","inquiry_count":2,"unresolved_count":0,"faq_state":"published"}
+  ]
+}
