@@ -204,6 +204,20 @@ python -B skills/business-model/scripts/generate_cashflow_workbook.py --input sk
 실제 지급 시점에 대한 명시적 가정만 계산합니다. 세율·요율을 자동으로
 적용하지 않으며 월중 부족이나 12개월 이후를 판단하지 않습니다.
 
+사용자가 제공한 정산 순액/실제 관측 입금 대조(표준 라이브러리, stdout만):
+
+```sh
+python -B skills/business-model/scripts/reconcile_payouts.py --input skills/business-model/assets/payout-reconcile-input.json --output json
+```
+
+[차이가 있는 가상 입력](skills/business-model/assets/payout-reconcile-input.json)은
+기대 순액 230000원, 명시 연결 입금 190000원, 미연결 5000원으로 exit 1입니다.
+명세서별 부족합 50000원과 초과합 10000원을 상쇄하지 않습니다.
+[금액이 일치하는 가상 입력](skills/business-model/assets/payout-reconcile-matched.json)은
+분할 입금 포함 130000원 일치로 exit 0입니다. 제공 자료의 비교일 뿐 실제
+계좌·정산 증빙·미수금·세무·지급 의무 또는 자료 완전성 검증은 아닙니다.
+[정산 대조 계약·실습](skills/business-model/references/payout-reconciliation.md).
+
 한국어 콘텐츠 달력 실습(표준 라이브러리, stdout만):
 
 ```sh

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "basis": {"currency":"KRW","amount_unit":"whole_krw","timezone":"Asia/Seoul","as_of_date":"2027-02-28"},
+  "statements": [
+    {"id":"store-a-jan","source":"store-a","statement_date":"2027-02-01","expected_net_krw":100000,"declared_due_date":"2027-02-15"},
+    {"id":"ads-jan","source":"ads-demo","statement_date":"2027-02-05","expected_net_krw":30000,"declared_due_date":null}
+  ],
+  "receipts": [
+    {"id":"r-a1","statement_id":"store-a-jan","received_date":"2027-02-15","amount_krw":70000},
+    {"id":"r-a2","statement_id":"store-a-jan","received_date":"2027-02-17","amount_krw":30000},
+    {"id":"r-ads","statement_id":"ads-jan","received_date":"2027-02-22","amount_krw":30000}
+  ]
+}

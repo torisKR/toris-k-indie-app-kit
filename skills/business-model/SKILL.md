@@ -44,6 +44,25 @@ python -B skills/business-model/scripts/generate_cashflow_workbook.py --input sk
 처리나 적정 현금 수준을 보장하지 않습니다. 입금 순액에 이미 반영된 비용을
 다시 차감하지 않고 적용 금액 및 시점은 실제 자료에서 별도 확인합니다.
 
+## 제공된 정산 명세서와 실제 관측 입금 대조 (선택)
+
+예정 현금흐름과 달리 명세서에서 직접 선택한 KRW 순입금 기대액과
+사용자가 관측해 정리한 입금 행을 비교하려면
+[정산 대조 계약](references/payout-reconciliation.md)과
+[차이가 있는 가상 입력](assets/payout-reconcile-input.json)을 사용합니다.
+
+```sh
+python -B skills/business-model/scripts/reconcile_payouts.py --input skills/business-model/assets/payout-reconcile-input.json --output json
+```
+
+직접 만든 로컬 ID와 사람이 확인한 연결만 사용하며 분할 입금은 합산하고
+미연결은 별도 표시합니다. 명세서마다 부족·초과를 계산하여 서로 상쇄하지
+않습니다. 기준일이 선언 예정일 전인 부족은 연체가 아닙니다. exit 0은
+제공한 비교 금액의 일치뿐, exit 1은 차이·미연결 또는 기록 없음입니다.
+실제 은행/스토어 접근·거래 진위·자료 완전성·법적 지급 의무·세금/수수료/
+환율 계산이나 송금·계정 변경은 하지 않습니다. 실제 계좌번호·거래 ID·
+개인정보·자유 메모를 입력하지 않습니다.
+
 ## 검증 계획
 
 1. 한 가지 가격·제공 가치 가설을 선택하고 관측 가능한 성공/철회 기준을 미리 쓴다.
