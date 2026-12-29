@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-29",
+  "timezone": "Asia/Seoul",
+  "notice": "공식 자료를 기반으로 작성한 공개 검토 목록이다. 최신 실제 계정 상태나 개인 법률·세무 판단을 자동 확인한 결과가 아니다. 출시·정산·이전/사업자 신청 전에 각 출처를 다시 확인해야 한다.",
+  "sources": [
+    {
+      "id": "NTS_REG",
+      "title": "국세청 사업자등록 신청",
+      "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7776&mi=2444",
+      "scope": "실제 사업자의 등록, 개업 전 또는 개업 후 20일 이내 신청, 126 상담, 명의 일치"
+    },
+    {
+      "id": "NTS_FORM",
+      "title": "국세청 개인사업자 신청서 작성",
+      "url": "https://www.nts.go.kr/taxpayer_advocate/na/ntt/selectNttInfo.do?bbsId=50728&mi=40396&nttSn=1302746",
+      "scope": "신청서 및 실제 사업장·인허가 증빙, 업태/종목과 과세유형 확인"
+    },
+    {
+      "id": "GOV24_REG",
+      "title": "정부24 사업자등록 신청(개인사업자)",
+      "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000072",
+      "scope": "인터넷/방문 신청, 수수료 및 처리기간 안내, 제출 서류"
+    },
+    {
+      "id": "GOV24_MAIL",
+      "title": "정부24 통신판매업 신고",
+      "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=11300000006",
+      "scope": "온라인 판매 신고 안내, 관할 기관, 증빙 및 소비자 정보 표시"
+    },
+    {
+      "id": "LAW_MAIL_EXEMPT",
+      "title": "국가법령정보센터 통신판매업 신고 면제 기준에 대한 고시",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=%ED%86%B5%EC%8B%A0%ED%8C%90%EB%A7%A4%EC%97%85+%EC%8B%A0%EA%B3%A0+%EB%A9%B4%EC%A0%9C+%EA%B8%B0%EC%A4%80%EC%97%90+%EB%8C%80%ED%95%9C+%EA%B3%A0%EC%8B%9C",
+      "scope": "면제 판단을 현행 규정 및 기관에서 개별 재확인. 검색 결과에서는 고시의 존재/시행일을 확인했으며 자격을 자동 확정하지 않음"
+    },
+    {
+      "id": "PLAY_SIGNUP",
+      "title": "Google Play Console 시작",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en",
+      "scope": "계정 생성, 개발자 확인 및 개인 계정 테스트/기기 검증 안내"
+    },
+    {
+      "id": "PLAY_TYPE",
+      "title": "Google Play 개발자 계정 유형",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13634885?hl=en",
+      "scope": "개인/조직 계정 대상, 양 계정 수익화 지원, 조직 D-U-N-S, 필수 조직 유형 서비스"
+    },
+    {
+      "id": "PLAY_REQUIRED",
+      "title": "Google Play 계정 생성에 필요한 정보",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13628312?hl=en",
+      "scope": "신원용 프로필 일치, 조직 D-U-N-S, 지급 결제 수단 검증, 콘솔 계정별 상태"
+    },
+    {
+      "id": "PLAY_KR_ID",
+      "title": "Google Play 검증 서류: South Korea",
+      "url": "https://support.google.com/googleplay/android-developer/answer/15633622?co=GENIE.CountryCode%3DKR",
+      "scope": "한국 지역별 조직 사업자등록 및 개인/대표자 인증 증빙 유형"
+    },
+    {
+      "id": "PLAY_KR_DIST",
+      "title": "Google Play 배포 국가별 요건: Korea",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6223646?hl=en",
+      "scope": "한국 판매자 추가 표시 정보 및 개발자 연락, 게임/위치 관련 조건"
+    },
+    {
+      "id": "PLAY_LOCATIONS",
+      "title": "Google Play 개발자·판매자 지원 지역",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9306917?hl=en",
+      "scope": "대한민국 Developer registration, Merchant registration 및 KRW 기본통화"
+    },
+    {
+      "id": "PLAY_PAYMENTS",
+      "title": "Google Play 판매자 결제 프로필 연결",
+      "url": "https://support.google.com/googleplay/android-developer/answer/3092739?hl=en",
+      "scope": "유료 앱/IAP 판매용 프로필, 국가·은행 수취 조건 및 연결 제한 안내"
+    },
+    {
+      "id": "PLAY_BANK",
+      "title": "Google Play 은행계좌 확인",
+      "url": "https://support.google.com/googleplay/android-developer/answer/7161378?hl=en",
+      "scope": "수취 계좌 확인 및 실제 결제 수단의 상태 점검"
+    },
+    {
+      "id": "PLAY_IDENTITY_CHANGE",
+      "title": "Google Play 결제 프로필 개발자 신원 변경",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16260648?hl=en",
+      "scope": "실제 조직 신원 변경 시 개인→조직 절차; 조직→개인 직접 변경 미지원 및 정상적 이전"
+    },
+    {
+      "id": "PLAY_DEVICE",
+      "title": "Google Play 신규 개발자 계정 기기 인증",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14316361?hl=en",
+      "scope": "신규 개인 계정 Android 실기기 접근 확인"
+    },
+    {
+      "id": "PLAY_TEST",
+      "title": "Google Play 새 개인 계정 앱 테스트",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en",
+      "scope": "2023-11-13 이후 개인 계정, 12명/14일 연속 비공개 테스트 후 생산 액세스 신청"
+    },
+    {
+      "id": "PLAY_TEST_TRACK",
+      "title": "Google Play 테스트 트랙 설정",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9845334?hl=en",
+      "scope": "내부/비공개/공개 테스트 트랙 구분 및 프로덕션 출시 전 앱 테스트 요구"
+    },
+    {
+      "id": "PLAY_RELEASE",
+      "title": "Google Play 릴리스 준비 및 출시",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9859348?hl=en",
+      "scope": "릴리스·트랙·계정별 제출 요건"
+    },
+    {
+      "id": "PLAY_TRANSFER",
+      "title": "Google Play 앱 이전",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6230247?hl=en",
+      "scope": "계정/앱 자격과 결제 프로필, 이전/보존 항목, 연동·테스트 그룹·심사"
+    },
+    {
+      "id": "PLAY_TAX",
+      "title": "Google Play 세율과 VAT",
+      "url": "https://support.google.com/googleplay/android-developer/answer/138000?hl=en",
+      "scope": "South Korea 소재 개발자와 해외 소재 개발자의 거래/수수료 과세 안내"
+    },
+    {
+      "id": "PLAY_POLICY",
+      "title": "Google Play 개발자 정책 센터",
+      "url": "https://play.google/developer-content-policy/",
+      "scope": "현재 전체 앱 정책, 기능/UX, 콘텐츠, SDK, User Data, 결제, target API, 시행"
+    }
+  ]
+}

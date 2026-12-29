@@ -1,0 +1,20 @@
+{
+  "status": "spec_only",
+  "asset": "seed-robot-walk",
+  "cell_px": [32, 32],
+  "grid": [4, 1],
+  "padding_px": 0,
+  "sheet_px": [128, 32],
+  "frame_order": "row_major",
+  "pivot_origin": "top_left_zero_based",
+  "pivot_px": [16, 28],
+  "alpha": "transparent_background_required",
+  "animations": [
+    {
+      "name": "walk",
+      "frames": [0, 1, 2, 3],
+      "frame_duration_ms": [120, 120, 120, 120],
+      "loop": true
+    }
+  ]
+}

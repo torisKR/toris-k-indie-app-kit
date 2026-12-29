@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Original geometric note icon">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#284b63"/>
+  <rect x="18" y="16" width="28" height="32" rx="4" fill="#f4f6f0"/>
+  <path d="M23 25h18M23 33h12M23 41h16" stroke="#284b63" stroke-width="3" stroke-linecap="round"/>
+</svg>

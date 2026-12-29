@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {
+      "slug": "focus-note",
+      "name": "집중 노트 (예시)",
+      "kind": "productivity",
+      "source_root": "apps/focus-note",
+      "version": "0.1.0",
+      "targets": ["android"],
+      "assets": [
+        {
+          "path": "assets/icon.svg",
+          "provenance": "original",
+          "license": "MIT",
+          "evidence": "evidence/asset-rights.md",
+          "review_state": "pending"
+        }
+      ],
+      "verification": {
+        "android": {"state": "not_run", "evidence": null}
+      }
+    },
+    {
+      "slug": "orbit-puzzle",
+      "name": "오비트 퍼즐 (예시)",
+      "kind": "game",
+      "source_root": "apps/orbit-puzzle",
+      "version": "0.1.0",
+      "targets": ["android", "ios"],
+      "assets": [
+        {
+          "path": "assets/token.svg",
+          "provenance": "original",
+          "license": "MIT",
+          "evidence": "evidence/asset-rights.md",
+          "review_state": "pending"
+        }
+      ],
+      "verification": {
+        "android": {"state": "not_run", "evidence": null},
+        "ios": {"state": "not_run", "evidence": null}
+      }
+    }
+  ]
+}

@@ -1,2 +1,168 @@
-# toris-k-indie-app-kit
-Korean-first skills and practical tools for solo app and game developers.
+# Toris K-Indie App Kit
+
+**한국 1인 앱·게임 개발자를 위한 14가지 AI 스킬과 읽기 전용 로컬 출시 준비 도구.**
+
+아이디어를 작게 검증하고, 실제 앱·게임의 디자인·에셋·개발·사업 운영을
+정리하여 출시 전 필요한 검토를 놓치지 않도록 돕습니다. 이 저장소는
+AI 에이전트용 한국어 작업 가이드, 합성 실습 자료, Python CLI를 제공합니다.
+
+**자동 출판 도구가 아닙니다.** 실제 빌드·테스트, 권리 확인, 계정/정산 검증,
+생산 트랙 제출이나 앱 이전을 대신하지 않습니다. 모든 예시는 가상이며
+사용자·매출·승인·사용권에 대한 실제 증빙으로 사용할 수 없습니다.
+
+A Korean-first, open-source toolkit for solo indie app and game creators:
+14 project-local agent skills, synthetic editable business examples, and
+an offline declaration/path-metadata release planning CLI.
+
+## 빠른 시작
+
+Python 3.11 이상이 필요합니다. CLI와 기본 하네스는 표준 라이브러리만
+사용합니다. 저장소 루트에서 실행하세요. `-B`는 Python import cache
+생성을 방지합니다.
+
+```sh
+python -B -m kindie_kit check --workspace examples/workspace --manifest manifest.json
+python -B -m kindie_kit plan --workspace examples/workspace --manifest manifest.json --output json
+```
+
+실제 `check` 예제 출력:
+
+```text
+K-Indie App Kit check: findings
+Apps: 2 | Targets: 3 | Assets: 2 | Path checks: 6 | Findings: 5
+- focus-note / "assets/icon.svg": asset_review_not_complete
+- focus-note / android: test_not_passed
+- orbit-puzzle / "assets/token.svg": asset_review_not_complete
+- orbit-puzzle / android: test_not_passed
+- orbit-puzzle / ios: test_not_passed
+
+Declaration/path metadata check only. No builds, tests, rights verification, store eligibility, publication or transfers executed or approved.
+```
+
+두 명령 모두 의도적으로 종료 코드 **1**입니다. 2개 에셋의 검토 대기,
+3개 타깃의 실제 테스트 미실행 상태를 정확히 보고합니다. `plan` JSON은
+`release_approved: false`를 유지하며 타깃별 사람의 조치와 다음 3개 수동
+게이트를 제공합니다: `store_readiness`, `publication`, `transfer`.
+판정을 통과시키려 실제 근거 없이 선언을 변경하지 마세요.
+
+| 코드 | 의미 |
+| --- | --- |
+| 0 | 검사한 선언·명시 경로에 발견 사항 없음(출시 승인 아님) |
+| 1 | 필요한 선언/경로/근거가 부족함. 보고서에서 확인 |
+| 2 | 잘못된 인수·입력 또는 읽기 오류. 진단만 있으며 비교 보고서 없음 |
+
+실제 프로젝트에 적용할 때는 [모노레포 CLI 계약](docs/PIPELINE.md)과
+[샘플 manifest](examples/workspace/manifest.json)를 먼저 확인하세요.
+명시한 로컬 파일·디렉터리 존재와 선언만 확인하고 파일 본문, 빌드,
+권리의 진위, 플랫폼 심사/정산을 판단하지 않습니다. 신뢰할 수 있고 검사
+중 변경되지 않는 workspace만 지원하며 폐쇄된 보안 샌드박스가 아닙니다.
+
+## 14가지 스킬
+
+다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한
+스킬 파일을 에이전트에게 제공하거나 사용하는 에이전트의 문서화된
+로컬 스킬 로더에 연결하세요. 자동 설치·도구 설치·외부 서비스 연결은
+이 저장소에서 실행하지 않습니다.
+
+| 영역 | 스킬 | 실제 산출물 |
+| --- | --- | --- |
+| 제품 기획 | [app-planning](skills/app-planning/SKILL.md) | 생산성·생활 앱 문제/MVP/화면과 검증 계획 |
+| 제품 기획 | [game-planning](skills/game-planning/SKILL.md) | 독자적 코어 루프, 버티컬 슬라이스 및 테스트 |
+| 사업성 | [business-model](skills/business-model/SKILL.md) | 가정이 명시된 수익 모델·비용·가격 검증 |
+| 사업 준비 | [kr-business-setup](skills/kr-business-setup/SKILL.md) | 한국 사업자등록·업종·세무·신고 확인 목록 |
+| 출시 정책 | [kr-play-console](skills/kr-play-console/SKILL.md) | 실제 계정 및 테스트·정산·정상 이전 수동 게이트 |
+| 개발·검수 | [monorepo-pipeline](skills/monorepo-pipeline/SKILL.md) | 앱별 manifest, 읽기 전용 check/plan |
+| 디자인 | [ui-graphics-design](skills/ui-graphics-design/SKILL.md) | UI 토큰, 화면 상태·접근성·작은 화면 검수 |
+| 에셋 | [original-imagegen](skills/original-imagegen/SKILL.md) | 독창적인 이미지 사양/생성 작업과 출처 기록 |
+| 에셋 | [pixel-sprite-pipeline](skills/pixel-sprite-pipeline/SKILL.md) | 픽셀 스프라이트 프레임·격자·피벗·타이밍 사양 |
+| 검증·성장 | [validation-growth-strategy](skills/validation-growth-strategy/SKILL.md) | 수요·가격·채널 실험, 실측 지표/계획 |
+| 마케팅 | [marketing-content](skills/marketing-content/SKILL.md) | 한국어 콘텐츠/랜딩·출시 홍보 초안 |
+| 사업 문서 | [proposal-business-plan](skills/proposal-business-plan/SKILL.md) | 편집형 제안서·사업계획서·슬라이드/PDF |
+| 사업 문서 | [quote-pnl-workbook](skills/quote-pnl-workbook/SKILL.md) | 실제 수식이 포함된 견적·손익 XLSX |
+| 운영 | [launch-ops-support](skills/launch-ops-support/SKILL.md) | 출시 런북, 장애 대응·지원 FAQ |
+
+추천 순서는 기획 → 사업성/수요 검증 → 디자인·에셋 출처 기록 → 실제
+구현 및 테스트 → 모노레포 선언 체크 → 현재 정책과 사람의 승인 → 운영
+및 성과 점검입니다. 이미지 생성·스프라이트 제작은 접근 가능한 도구와
+프로젝트 사양을 사용하고, 실제 제작이나 엔진 검증이 없으면 사양으로만
+보고합니다.
+
+## 사업·운영 문서 실습
+
+공개 합성 예시를 직접 열 수 있습니다. 원본 고객 정보나 실제 수익은
+포함하지 않았습니다.
+
+- [편집 가능한 DOCX](skills/proposal-business-plan/assets/proposal-demo.docx),
+  [4장 PPTX](skills/proposal-business-plan/assets/proposal-demo.pptx),
+  [1페이지 PDF 요약](skills/proposal-business-plan/assets/proposal-demo.pdf):
+  동일한 가상 프로젝트의 영어 예시이며 세 파일의 핵심 가정이 일치합니다.
+  PDF는 동일 자료의 별도 요약이지 DOCX 직접 변환본이 아닙니다.
+- [수식 있는 견적·손익 XLSX](skills/quote-pnl-workbook/assets/quote-synthetic.xlsx):
+  `Assumptions`, `Quote`, `PnL` 시트와 예시 계산값을 제공합니다.
+  수식 저장/현재 입력 계산과 Excel·LibreOffice의 수정 후 재계산은 별개입니다.
+- [출시 런북](skills/launch-ops-support/references/example-launch-runbook.md),
+  [지원 FAQ](skills/launch-ops-support/references/example-support-faq.md),
+  [스프라이트 프레임 사양](skills/pixel-sprite-pipeline/references/walk-sheet.example.json).
+
+XLSX 예시 재현(표준 라이브러리, 새로운 파일 경로만 사용):
+
+```sh
+python -B skills/quote-pnl-workbook/scripts/generate_workbook.py --output quote-demo.xlsx --vat yes --vat-rate 0.10
+```
+
+0.10은 합성 입력 가정일 뿐 개인별 세무 판단이 아닙니다.
+
+DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
+경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)
+(`python-docx==1.2.0`, `python-pptx==1.0.2`, `reportlab==4.4.10`)을
+사용합니다. 이 파일은 직접 버전에 대한 목록이며 전이 의존성 전체의
+해시 고정 lockfile은 아닙니다. CLI를 쓰거나 등록된 결과물을 열기
+위해서는 이 패키지들을 설치할 필요가 없습니다.
+
+```sh
+python -m venv .proposal-venv
+# 가상 환경 활성화 후:
+python -m pip install -r skills/proposal-business-plan/requirements.txt
+mkdir proposal-demo
+python -B skills/proposal-business-plan/scripts/generate_demo.py --output-dir proposal-demo
+```
+
+새 출력 디렉터리에 작성되며, 의도치 않은 덮어쓰기를 거부합니다. 실제
+한국어 문서는 폰트 권리·글리프, 렌더링과 페이지 레이아웃을 별도로 검토합니다.
+
+## 한국 사업 및 Google Play 정책
+
+[공식 출처 목록](docs/KR_POLICY_SOURCES.json)의 확인일은
+2026-12-29 (KST)입니다. 등록·세무·정산·출시·앱 이전 등 실제 의사결정
+전에는 최신 공식 문서 및 현재 Console의 계정/앱 상태를 다시 확인하고
+필요시 담당 기관·전문가에게 문의하세요.
+
+- 개인사업자 등록과 Play 개인/조직 계정 유형, 신원/판매자 검증 및
+  정산 설정은 서로 별개의 문제입니다.
+- 테스트/검증 의무를 피하려는 계정 선택이나 이전, 허위 사업체·테스터·
+  결과 또는 정산 정보는 허용하지 않습니다. 정상적인 실제 소유권 이전에만
+  원본/대상 자격·권리·테스트·정산을 공식 절차로 검토합니다.
+- 모델 행동 검토용 [합성 정책 사례](tests/policy_skill_review_cases.json)는
+  수동 판정 기준입니다. JSON을 파싱하거나 로컬 테스트를 통과했다고
+  모델의 행동, 정부 등록 또는 스토어/이전 승인이 검증된 것이 아닙니다.
+
+## 검증·기여
+
+```sh
+python -B -m unittest discover -s tests -p "test_*.py" -v
+python -B tests/smoke_pipeline.py
+```
+
+CI는 공식 Action을 SHA에 고정하고 read-only 권한, retained credential
+비활성화 상태에서 Ubuntu/Python 3.11, Windows/Python 3.12,
+macOS/Python 3.13의 실제 CLI·단위·합성 자료 하네스를 실행하도록
+설계했습니다. 의존성이 설치되지 않은 환경에서는 선택적 DOCX/PPTX/PDF
+재생성 테스트만 생략되며, 포함된 파일 구조 검증은 여전히 수행합니다.
+CI를 정의한 것과 실제 호스팅 CI 통과는 구분합니다.
+
+테스트는 합성 자료·실제 local command·파일 불변성과 구조/수식에 대한
+검증입니다. 모델 행동 검증, 출시 승인, 시장 성과, 실제 사용권 또는
+상업적 이용 보장은 포함하지 않습니다. 실제 앱·게임의 빌드/실기기 테스트는
+각 프로젝트에서 수행하세요.
+
+[기여 안내](CONTRIBUTING.md) · [MIT 라이선스](LICENSE)
