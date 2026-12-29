@@ -82,6 +82,24 @@ python -B -m kindie_kit scaffold --workspace demo-workspace --destination apps/f
 
 [스캐폴드 명령·보안 범위·생성 manifest 연결·실제 브라우저 검수 안내](docs/SCAFFOLD.md).
 
+### 한 릴리스 운영 체크리스트
+
+앱 하나의 버전과 타깃에 고정된 출시 운영 기록을 별도 JSON으로
+선언하고, 기존 local check와 운영 문서 준비 상태를 분리해 볼 수
+있습니다.
+
+```sh
+python -B -m kindie_kit launch-checklist --workspace examples/workspace --manifest manifest.json --checklist launch-checklist.json --output json
+```
+
+합성 예시는 `orbit-puzzle / ios / 0.1.0`만 선택하며 로컬 finding 2건,
+운영 기록 pending 7건으로 exit 1입니다. 지원 경로·개인정보 검토·
+릴리스 노트·관찰 계획·장애 대응·복구 계획·리뷰 기록의 사람 선언과
+지정 파일 존재만 확인합니다. 실제 근거 내용 검증·정책 준수 판단이나
+출시 승인과는 별개이고 `release_approved=false`를 유지합니다.
+
+[운영 체크리스트 계약 및 실습](docs/LAUNCH_CHECKLIST.md).
+
 ## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한

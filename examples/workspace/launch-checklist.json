@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "app": "orbit-puzzle",
+  "version": "0.1.0",
+  "target": "ios",
+  "tasks": {
+    "privacy_review": {"state": "pending", "evidence": null},
+    "release_notes": {"state": "pending", "evidence": null},
+    "support_contact": {"state": "pending", "evidence": null},
+    "monitoring_plan": {"state": "pending", "evidence": null},
+    "incident_triage": {"state": "pending", "evidence": null},
+    "rollback_plan": {"state": "pending", "evidence": null},
+    "release_candidate_review": {"state": "pending", "evidence": null}
+  }
+}
