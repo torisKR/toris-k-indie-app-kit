@@ -198,6 +198,21 @@ python -B skills/marketing-content/scripts/generate_calendar.py --input skills/m
 아닙니다. 미검토 주장 원문을 출력하지 않고 실제 `publication_approved=false`를
 유지합니다. [실행 계약·검수 방법](skills/marketing-content/references/calendar.md).
 
+캠페인 관측 집계 실습(표준 라이브러리, stdout만):
+
+```sh
+python -B skills/validation-growth-strategy/scripts/summarize_campaign.py --input skills/validation-growth-strategy/assets/campaign-input.json --output json
+```
+
+[완전 가상 입력](skills/validation-growth-strategy/assets/campaign-input.json)은
+3일×2채널·6행·설치 200명·결제 사용자 19명·배분 비용 35000원을 선언해
+가중 설치→결제율 9.50%를 계산합니다.
+[불완전 가상 입력](skills/validation-growth-strategy/assets/campaign-partial-input.json)은
+4/9행으로 exit 1이며 관측분만 합산합니다. 비용·설치·전환은 동일 관측창을
+지난 사용자 제공 코호트 집계만 사용하고, 누락과 실제 0 및 분모 0을
+구분합니다. 실적 검증·CAC 보장·광고 집행은 하지 않습니다.
+[관측 집계·산술 검수 계약](skills/validation-growth-strategy/references/campaign-observation.md).
+
 DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
 경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)
 (`python-docx==1.2.0`, `python-pptx==1.0.2`, `reportlab==4.4.10`)을
