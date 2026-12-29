@@ -34,6 +34,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Run actual CLI and unit tests
+        id: native_tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Diagnose failed Windows synthetic fingerprint observations
+        if: ${{ failure() && runner.os == 'Windows' && steps.native_tests.outcome == 'failure' }}
+        timeout-minutes: 1
+        run: python -B tests/fingerprint_windows_diagnostic.py
       - name: Verify intentionally pending example via both CLI commands
         run: python -B tests/smoke_pipeline.py
