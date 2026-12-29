@@ -1,6 +1,6 @@
 # Toris K-Indie App Kit
 
-**한국 1인 앱·게임 개발자를 위한 15가지 AI 스킬과 읽기 전용 로컬 출시 준비 도구.**
+**한국 1인 앱·게임 개발자를 위한 15가지 AI 스킬, 읽기 전용 출시 준비 검사와 명시적 로컬 웹 프로토타입 스캐폴드.**
 
 아이디어를 작게 검증하고, 실제 앱·게임의 디자인·에셋·개발·사업 운영을
 정리하여 출시 전 필요한 검토를 놓치지 않도록 돕습니다. 이 저장소는
@@ -12,7 +12,8 @@ AI 에이전트용 한국어 작업 가이드, 합성 실습 자료, Python CLI�
 
 A Korean-first, open-source toolkit for solo indie app and game creators:
 15 project-local agent skills, synthetic editable business examples, and
-an offline declaration/path-metadata release planning CLI.
+offline declaration/path-metadata release planning, and an opt-in local-only
+web prototype scaffold.
 
 ## 빠른 시작
 
@@ -57,6 +58,30 @@ Declaration/path metadata check only. No builds, tests, rights verification, sto
 권리의 진위, 플랫폼 심사/정산을 판단하지 않습니다. 신뢰할 수 있고 검사
 중 변경되지 않는 workspace만 지원하며 폐쇄된 보안 샌드박스가 아닙니다.
 
+### 새 앱·게임 웹 프로토타입
+
+기존 모노레포를 보존한 채 작은 오프라인 웹 코어 루프부터 만들 수
+있습니다. 선택한 workspace 안의 실제 기존 부모와 새 대상만 지정하고,
+기본 dry-run으로 계획을 먼저 확인합니다. 아래는 새 실습 workspace를
+직접 만든 예시입니다.
+
+```sh
+mkdir demo-workspace
+mkdir demo-workspace/apps
+python -B -m kindie_kit scaffold --workspace demo-workspace --destination apps/focus-demo --kind productivity --name "오늘 할 일" --target android --output json
+python -B -m kindie_kit scaffold --workspace demo-workspace --destination apps/focus-demo --kind productivity --name "오늘 할 일" --target android --apply
+```
+
+새 폴더의 `index.html`을 로컬 브라우저로 열면 할 일 목록을 추가·완료·
+삭제할 수 있습니다. 게임 종류는 `--kind game`으로 별도의 새 대상에
+생성하면 키보드/터치 3×3 불빛 퍼즐과 다시 시작 루프를 제공합니다.
+`--apply`가 없으면 파일을 만들지 않으며, 기존 파일·manifest의
+덮어쓰기를 거부합니다. 타깃은 향후 의도하는 native 플랫폼일 뿐입니다.
+생성 직후 기존 `check/plan`에서 pending 에셋 검토와 not_run 테스트를
+보고합니다. 네이티브 앱/게임 빌드나 출시 승인은 아닙니다.
+
+[스캐폴드 명령·보안 범위·생성 manifest 연결·실제 브라우저 검수 안내](docs/SCAFFOLD.md).
+
 ## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한
@@ -72,7 +97,7 @@ Declaration/path metadata check only. No builds, tests, rights verification, sto
 | 사업성 | [pricing-scenario](skills/pricing-scenario/SKILL.md) | 가격·전환·비용 가정별 손익분기 XLSX |
 | 사업 준비 | [kr-business-setup](skills/kr-business-setup/SKILL.md) | 한국 사업자등록·업종·세무·신고 확인 목록 |
 | 출시 정책 | [kr-play-console](skills/kr-play-console/SKILL.md) | 실제 계정 및 테스트·정산·정상 이전 수동 게이트 |
-| 개발·검수 | [monorepo-pipeline](skills/monorepo-pipeline/SKILL.md) | 앱별 manifest, 읽기 전용 check/plan |
+| 개발·검수 | [monorepo-pipeline](skills/monorepo-pipeline/SKILL.md) | 새 웹 프로토타입 scaffold, 앱별 manifest, 읽기 전용 check/plan |
 | 디자인 | [ui-graphics-design](skills/ui-graphics-design/SKILL.md) | UI 토큰, 화면 상태·접근성·작은 화면 검수 |
 | 에셋 | [original-imagegen](skills/original-imagegen/SKILL.md) | 독창적인 이미지 사양/생성 작업과 출처 기록 |
 | 에셋 | [pixel-sprite-pipeline](skills/pixel-sprite-pipeline/SKILL.md) | 픽셀 스프라이트 프레임·격자·피벗·타이밍 사양 |

@@ -373,10 +373,67 @@ def as_text(report):
     return "\n".join(lines) + "\n"
 
 
+class _SingleScaffoldOption(argparse.Action):
+    """Refuse repeated write-destination or other single-value options."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            parser.error(f"{option_string} may only be provided once")
+        setattr(namespace, self.dest, values)
+
+
+def _scaffold_cli(args):
+    # Import writable functionality only when this new command was selected.
+    from . import scaffold
+    try:
+        root = workspace_directory(args.workspace)
+        destination = portable_path(args.destination, "--destination")
+        slug = destination.split("/")[-1]
+        if len(slug) > 63 or not SLUG.fullmatch(slug):
+            raise InvalidInput("scaffold destination leaf must be a lowercase app slug")
+        name = bounded_text(args.name, "--name", 120)
+        if len(args.target) != len(set(args.target)):
+            raise InvalidInput("scaffold --target must not repeat a target")
+        if args.apply > 1:
+            raise InvalidInput("scaffold --apply may only be provided once")
+        targets = sorted(args.target)
+        scaffold.validate_destination(root, destination)
+        declaration, files = scaffold.build_files(destination, slug, name, args.kind, targets)
+        # Validate the exact emitted declaration through the existing
+        # baseline parser, before writing anything in the selected workspace.
+        parse_manifest(declaration)
+        report = scaffold.make_report(destination, slug, name, args.kind, targets, files, bool(args.apply))
+        if args.apply:
+            scaffold.create_project(root, destination, files)
+    except (InvalidInput, scaffold.ScaffoldError) as error:
+        print(f"Invalid input: {error}", file=sys.stderr)
+        return 2
+    output = (json.dumps(report, ensure_ascii=True, indent=2) + "\n"
+              if args.output == "json" else scaffold.as_text(report))
+    try:
+        sys.stdout.write(output)
+        sys.stdout.flush()
+    except OSError:
+        # Suppress a second buffered stdout failure at interpreter shutdown.
+        try:
+            stdout_fd = sys.stdout.fileno()
+            null_fd = os.open(os.devnull, os.O_WRONLY)
+            if null_fd != stdout_fd:
+                try:
+                    os.dup2(null_fd, stdout_fd)
+                finally:
+                    os.close(null_fd)
+        except (OSError, ValueError, AttributeError):
+            pass
+        print("Could not write scaffold report; if --apply was used, inspect the destination", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python -B -m kindie_kit",
-        description="Read-only declaration and explicit path check for Korean indie app/game projects.",
+        description="Offline declaration checks and explicit local web-prototype scaffolding.",
     )
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -388,7 +445,24 @@ def main(argv=None):
         child.add_argument("--workspace", required=True, help="Explicit trusted workspace directory")
         child.add_argument("--manifest", required=True, help="Relative slash path to UTF-8 JSON manifest")
         child.add_argument("--output", choices=("text", "json"), default="text")
+    create = sub.add_parser("scaffold", allow_abbrev=False,
+                            help="Plan or explicitly create a new local web prototype")
+    create.add_argument("--workspace", action=_SingleScaffoldOption, required=True,
+                        help="Explicit trusted existing workspace")
+    create.add_argument("--destination", action=_SingleScaffoldOption, required=True,
+                        help="New relative directory; its parent must already exist")
+    create.add_argument("--kind", action=_SingleScaffoldOption, choices=sorted(APP_KINDS), required=True)
+    create.add_argument("--name", action=_SingleScaffoldOption, required=True,
+                        help="Prototype display name")
+    create.add_argument("--target", action="append", choices=sorted(TARGETS), required=True,
+                        help="Intended future native target; repeat for two targets")
+    create.add_argument("--apply", action="count", default=0,
+                        help="Actually create the absent destination (default: dry-run)")
+    create.add_argument("--output", action=_SingleScaffoldOption, choices=("text", "json"),
+                        help="Report format (default: text)")
     args = parser.parse_args(argv)
+    if args.command == "scaffold":
+        return _scaffold_cli(args)
     try:
         root = workspace_directory(args.workspace)
         apps = read_manifest(root, args.manifest)

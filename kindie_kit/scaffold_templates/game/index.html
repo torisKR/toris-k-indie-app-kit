@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>@@APP_NAME@@</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/icon.svg" alt="" width="64" height="64">
+      <div><p class="kicker">퍼즐 · WEB PROTOTYPE</p><h1>@@APP_NAME@@</h1></div>
+    </header>
+    <section class="card" aria-labelledby="game-heading">
+      <h2 id="game-heading">별빛 격자</h2>
+      <p class="hint" id="instructions">한 칸을 누르면 그 칸과 상하좌우의 불빛이 함께 바뀝니다. 모두 끄면 성공! Tab·Enter·Space 또는 방향키와 터치를 사용할 수 있습니다.</p>
+      <div class="score"><span>이동 <strong id="moves">0</strong>회</span><span>남은 불빛 <strong id="remaining">0</strong>개</span></div>
+      <div id="board" class="board" role="group" aria-label="3×3 퍼즐" aria-describedby="instructions">
+        <button type="button" class="cell" data-cell="0" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="1" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="2" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="3" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="4" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="5" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="6" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="7" aria-pressed="false">끔</button>
+        <button type="button" class="cell" data-cell="8" aria-pressed="false">끔</button>
+      </div>
+      <div class="toolbar">
+        <p id="game-status" class="status" role="status" aria-live="polite">퍼즐을 준비합니다.</p>
+        <button id="reset" class="secondary" type="button">다시 시작</button>
+      </div>
+    </section>
+    <footer>독립적인 로컬 퍼즐 웹 프로토타입입니다. 계정, 광고, 결제, 네트워크나 스토어 빌드는 포함하지 않습니다.</footer>
+  </main>
+</body>
+</html>

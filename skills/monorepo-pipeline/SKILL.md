@@ -1,6 +1,6 @@
 ---
 name: monorepo-pipeline
-description: 한국 1인 개발자의 앱·게임 모노레포에서 대상 앱, 타깃, 버전, 테스트 및 에셋 출처·검토 선언을 확인하고 K-Indie App Kit의 읽기 전용 check와 plan을 실행한다. 배포·이전·권리·실제 테스트 승인을 대신하지 않는다.
+description: 한국 1인 개발자의 앱·게임 모노레포에서 대상 앱, 타깃, 버전, 테스트 및 에셋 출처·검토 선언을 확인하고 K-Indie App Kit의 읽기 전용 check와 plan을 실행하며 명시적 신규 웹 프로토타입을 로컬 scaffold할 수 있다. 배포·이전·권리·실제 테스트 승인을 대신하지 않는다.
 ---
 
 # 앱·게임 모노레포 체크 및 계획
@@ -18,7 +18,7 @@ description: 한국 1인 개발자의 앱·게임 모노레포에서 대상 앱,
 ## 절차
 
 1. 앱 기획/게임 기획 스킬의 산출물로 작은 구현 범위와 실제 사용자의 검증 조건을 정한다. 새 앱과 기존 앱을 구분하고 기존 데이터·설정·공용 모듈 변경을 명확히 한다.
-2. 선택한 모노레포 구조를 확인한다. 현재 manifest v1 계약은 저장소의 `docs/PIPELINE.md`와 `examples/workspace/manifest.json`을 기준으로 읽는다. 실제 앱 루트 밖을 스캔하지 않으며 상대 경로는 신뢰 가능한 workspace 내부만 사용한다.
+2. 선택한 모노레포 구조를 확인한다. 현재 manifest v1 계약은 저장소의 `docs/PIPELINE.md`와 `examples/workspace/manifest.json`을 기준으로 읽는다. 실제 앱 루트 밖을 스캔하지 않으며 상대 경로는 신뢰 가능한 workspace 내부만 사용한다. 신규 웹 프로토타입을 요청한 경우에만 `docs/SCAFFOLD.md`의 `scaffold`를 사용할 수 있다. 사용자 지정 workspace·존재하는 부모·새로운 상대 대상·앱 종류·이름·향후 의도 native 타깃을 확인하고 계획부터 실행한다. 실제 생성이 요청된 명시적 새 대상에만 `--apply`를 사용한다. 기존 파일·상위 manifest를 수정하지 않으며, 생성된 앱별 manifest는 pending / not_run 상태이다. 웹 동작을 native 테스트나 스토어 승인으로 해석하지 않는다.
 3. 앱별 `slug`, `name`, `kind`, `source_root`, `version`, `targets`, `assets`, `verification`을 실제 자료에 근거해 정리한다. 타깃별 `verification.state`와 `verification.evidence`, 에셋별 `provenance`, `license`, `evidence`, `review_state`를 정확히 기록한다. 확인되지 않은 라이선스/근거는 null, 검토는 pending, 테스트는 not_run. 파일 존재만으로 그 내용이나 사용권이 증명되었다고 하지 않는다.
 4. 저장소 루트에서 Python 3.11 이상으로 CLI를 실행한다. 샘플과 실제 프로젝트는 구별한다.
 
@@ -27,7 +27,7 @@ python -B -m kindie_kit check --workspace examples/workspace --manifest manifest
 python -B -m kindie_kit plan --workspace examples/workspace --manifest manifest.json
 ```
 
-위 명령은 예시이다. 실제 작업은 사용자가 지정한 workspace와 그 안의 상대 manifest 경로로 인자를 바꾼다. 셸 문자열에 manifest 값을 그대로 삽입해 실행하지 않는다. 인자를 별도 값으로 전달한다. 이 CLI는 명시 경로를 검사할 뿐이며 앱 빌드나 스토어 작업을 실행하지 않는다.
+위 명령은 예시이다. 실제 작업은 사용자가 지정한 workspace와 그 안의 상대 manifest 경로로 인자를 바꾼다. 셸 문자열에 manifest 값을 그대로 삽입해 실행하지 않는다. 인자를 별도 값으로 전달한다. check와 plan은 명시 경로를 검사하며, scaffold는 명시한 신규 대상의 웹 스타터만 생성한다. 앱 빌드나 스토어 작업을 실행하지 않는다.
 
 ## 결과에 따른 다음 단계
 
@@ -36,7 +36,7 @@ python -B -m kindie_kit plan --workspace examples/workspace --manifest manifest.
 - Exit 0: manifest 선언 및 경로 상태에서 finding 없음. 실제 테스트·권리·계정 자격·출시 승인 통과를 의미하지 않는다. `release_approved=false`는 항상 유지한다.
 - Plan의 `store_readiness`, `publication`, `transfer`는 모두 사람이 확인하는 manual_required 게이트다. 계정/서명 키/결제/정산 정보 등의 비밀을 수집하거나 전송하지 않고, 별도 사용자 승인 및 해당 서비스 공식 요건 없이는 외부 게시나 계정 작업을 하지 않는다.
 
-샘플은 테스트와 에셋 리뷰가 대기 중이므로 정확히 다섯 개 finding과 exit 1을 예상한다. CI에서 예제를 가짜 통과로 바꾸지 않는다.
+기존 2개 앱 샘플은 테스트와 에셋 리뷰가 대기 중이므로 정확히 다섯 개 finding과 exit 1을 예상한다. scaffold 직후 단일 앱 manifest의 finding은 pending 에셋 하나와 명시한 not_run 타깃 수의 합이다. CI에서 예제를 가짜 통과로 바꾸지 않는다.
 
 ## 산출물·완료 기준
 

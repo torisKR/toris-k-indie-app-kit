@@ -1,8 +1,8 @@
 # 한국 1인 앱·게임 모노레포 파이프라인 / Monorepo pipeline
 
-**이 도구는 배포 도구가 아니라 읽기 전용 체크·계획 도구입니다.** Android/iOS 앱 및 게임 프로젝트의 명시적인 로컬 목록과 테스트·에셋 검토 선언, 지정 경로 존재 여부를 점검합니다. 나열된 프로젝트 파일이나 검토 자료의 내용을 검사하지 않고, 빌드·테스트·서명·스토어 게시·계정 생성·이전·정산을 실행하지 않습니다. 실제 정책 준수 여부 및 사용권은 사람이 근거를 검토해야 합니다.
+**`check/plan`은 배포 도구가 아니라 읽기 전용 체크·계획 도구입니다.** Android/iOS 앱 및 게임 프로젝트의 명시적인 로컬 목록과 테스트·에셋 검토 선언, 지정 경로 존재 여부를 점검합니다. 나열된 프로젝트 파일이나 검토 자료의 내용을 검사하지 않고, 빌드·테스트·서명·스토어 게시·계정 생성·이전·정산을 실행하지 않습니다. 실제 정책 준수 여부 및 사용권은 사람이 근거를 검토해야 합니다.
 
-A small, offline, standard-library Python CLI for declarative release-candidate planning. It inspects only explicit files/directories under a chosen trusted workspace. It neither executes builds nor grants store or rights approval.
+A small, offline, standard-library Python CLI for declarative release-candidate planning. Check and plan inspect only explicit files/directories under a chosen trusted workspace. They neither execute builds nor grant store or rights approval. The separate opt-in [web prototype scaffold](SCAFFOLD.md) creates new local files only when explicitly applied.
 
 ## 1. 준비 / Quickstart
 
@@ -67,13 +67,13 @@ test_evidence_missing
 - 상대 NFC slash 경로만 지원(경로 512자, 32 components, 각 UTF-8 255 bytes 이하). 빈 구성요소, 절대/drive/UNC, `.`·`..`, 백슬래시, 제어/서식 문자, Windows 예약 장치명·ADS 문법 등 비이식적 이름을 거부합니다.
 - 앱 source_root 간 중첩과 간단한 casefold alias, 앱 내 중복 등의 명시 경로 충돌을 거부합니다. 모든 Unicode confusable/파일시스템 별 경로 별칭의 완전한 검사는 아닙니다.
 - workspace 내부의 명시 경로 각 구성요소를 `lstat`하여 symlink/reparse point 및 종류가 맞지 않는 파일(FIFO, 디렉터리 등)을 거부합니다. manifest만 읽으며 나머지는 파일 메타데이터 확인입니다. 검사 중 변경·경쟁 조건의 완전 방어를 보장하지 않습니다.
-- 파일 생성·삭제·수정, 외부 네트워크 접근, 외부 프로세스 실행, 임의 커맨드 평가, 계정 작업 및 자동 업로드는 하지 않습니다. `python -B` 사용 시 프로젝트의 바이트코드 캐시도 쓰지 않습니다.
+- `check/plan`은 파일 생성·삭제·수정, 외부 네트워크 접근, 외부 프로세스 실행, 임의 커맨드 평가, 계정 작업 및 자동 업로드를 하지 않습니다. 별도 `scaffold`는 기본 dry-run이며 명시적 `--apply`일 때만 [새 대상 폴더](SCAFFOLD.md)에 원본 웹 starter를 만듭니다. `python -B` 사용 시 프로젝트의 바이트코드 캐시도 쓰지 않습니다.
 - JSON 출력과 경로 상태를 CI에서 확인할 수 있지만, 보고서에 상대 에셋 경로가 포함될 수 있으므로 비공개 프로젝트 보고서를 공개 PR 로그에 그대로 게시하지 마세요.
 
 ## 4. 1인 앱/게임 제작 파이프라인 제안
 
 1. 독자적인 작은 사용자 문제 또는 재미 루프를 정의, 1주 스코프·과금 가설·개인정보/콘텐츠 위험을 문서화.
-2. 모노레포 `apps/<slug>/`에 각각의 코드·에셋·읽기 전용 검토 증거를 둡니다. 공용 모듈이나 디자인 규칙은 별도 관리하고 이 manifest에 실제 필요한 에셋을 명시합니다.
+2. 모노레포 `apps/<slug>/`에 각각의 코드·에셋·읽기 전용 검토 증거를 둡니다. 새로운 앱 기획이라면 [스캐폴드](SCAFFOLD.md)로 로컬 웹 프로토타입의 계획을 확인한 뒤 명시적으로 새 대상에 적용할 수 있습니다. 공용 모듈이나 디자인 규칙은 별도 관리하고 이 manifest에 실제 필요한 에셋을 명시합니다.
 3. 각 대상 플랫폼의 기존 개발 도구로 **실제 테스트 및 빌드**를 수행합니다. 성공한 명령/환경/결과를 검토 증거로 기록합니다. 이 CLI는 무엇을 실행할지 추정하지 않습니다.
 4. 자체 그래픽·스프라이트의 출처와 권리 선언을 작성하고 사람이 검토한 뒤 `review_state`를 갱신합니다. 제3자·생성형 도구 사용 시 원저작권 조건 및 서비스 약관 등 권리를 별도 검토합니다.
 5. `check`로 선언과 파일을 검사하고 `plan`으로 남은 사람이 확인할 단계를 정리합니다.
