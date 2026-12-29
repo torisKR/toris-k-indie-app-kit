@@ -27,6 +27,23 @@ description: 한국 1인 앱·게임 개발자의 수익 모델 가설, 가격 �
 
 세전, 부가세 포함 여부, 환불, 정산 시점, 서버 및 AI 호출 비용, 수수료 미반영 항목을 별도 표시한다. 광고 총액의 eCPM이 이미 플랫폼 차감 후 수치라면 동일 비용을 다시 차감하지 않는다. 실제 세무 신고자료가 아니라 가설 비교표다.
 
+## 12개월 현금 잔액 계획 (선택)
+
+손익과 계좌 입·출금 시점을 구별합니다. 지급 지연, 실제 결제월과 운영비
+지급월을 분리해 보고 최소 잔액 기준을 사용자가 직접 입력할 수 있습니다.
+[12개월 현금 계획 계약·검수](references/cashflow-workbook.md),
+[가상 입력](assets/cashflow-input.json), [실제 수식 XLSX](assets/cashflow-example.xlsx)를
+참고하세요.
+
+```sh
+python -B skills/business-model/scripts/generate_cashflow_workbook.py --input skills/business-model/assets/cashflow-input.json --output cashflow-demo.xlsx
+```
+
+월별 입금/출금 가정, 월말 잔액, 기준 차이와 12개 월말에서 처음 나타난
+음수·기준 미달 월을 계산합니다. 월중 부족, 실제 현금 소진 시점, 세무
+처리나 적정 현금 수준을 보장하지 않습니다. 입금 순액에 이미 반영된 비용을
+다시 차감하지 않고 적용 금액 및 시점은 실제 자료에서 별도 확인합니다.
+
 ## 검증 계획
 
 1. 한 가지 가격·제공 가치 가설을 선택하고 관측 가능한 성공/철회 기준을 미리 쓴다.

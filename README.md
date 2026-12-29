@@ -149,6 +149,12 @@ python -B -m kindie_kit launch-checklist --workspace examples/workspace --manife
   [모델·검수 기준](skills/pricing-scenario/references/model-and-acceptance.md)을
   제공합니다. 반복 판매형 앱·게임의 가정 비교용이며 견적·납품 손익과
   구분합니다. 실제 수수료·세금·스토어 가격 변경이나 실적을 의미하지 않습니다.
+- [12개월 현금 잔액 계획 XLSX](skills/business-model/assets/cashflow-example.xlsx):
+  [가상 월별 입·출금 JSON](skills/business-model/assets/cashflow-input.json),
+  [검수 계약](skills/business-model/references/cashflow-workbook.md). 입금
+  지연과 월말 잔액, 사용자가 설정한 최소 잔액 기준의 미달 여부를
+  구분합니다. 회계 손익, 세무 조언 또는 실제 자금 소진 시점을 보장하지
+  않습니다.
 - [출시 런북](skills/launch-ops-support/references/example-launch-runbook.md),
   [지원 FAQ](skills/launch-ops-support/references/example-support-faq.md),
   [스프라이트 프레임 사양](skills/pixel-sprite-pipeline/references/walk-sheet.example.json).
@@ -170,6 +176,15 @@ python -B skills/pricing-scenario/scripts/generate_workbook.py --input skills/pr
 세금 제외 KRW 모델의 가정 수수료율·반올림·전환율·비용만 계산하며,
 손익분기 불가능(`N/A`)과 실제 0을 구분합니다. 워크북의 계산 캐시와
 실제 편집 후 재계산은 별도 검수합니다.
+
+12개월 현금 계획 XLSX 예시 재현(표준 라이브러리, 새 출력 경로만 사용):
+
+```sh
+python -B skills/business-model/scripts/generate_cashflow_workbook.py --input skills/business-model/assets/cashflow-input.json --output cashflow-demo.xlsx
+```
+
+실제 지급 시점에 대한 명시적 가정만 계산합니다. 세율·요율을 자동으로
+적용하지 않으며 월중 부족이나 12개월 이후를 판단하지 않습니다.
 
 한국어 콘텐츠 달력 실습(표준 라이브러리, stdout만):
 

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "start_month": "2027-01",
+  "starting_cash_krw": 2200000,
+  "reserve_floor_krw": 500000,
+  "months": [
+    {
+      "month": "2027-01",
+      "net_platform_receipts_krw": 0,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 650000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-02",
+      "net_platform_receipts_krw": 0,
+      "other_cash_receipts_krw": 100000,
+      "operating_cash_paid_krw": 550000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-03",
+      "net_platform_receipts_krw": 800000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 600000,
+      "separately_paid_tax_fee_krw": 100000
+    },
+    {
+      "month": "2027-04",
+      "net_platform_receipts_krw": 300000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 600000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-05",
+      "net_platform_receipts_krw": 0,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 650000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-06",
+      "net_platform_receipts_krw": 150000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 600000,
+      "separately_paid_tax_fee_krw": 150000
+    },
+    {
+      "month": "2027-07",
+      "net_platform_receipts_krw": 1300000,
+      "other_cash_receipts_krw": 300000,
+      "operating_cash_paid_krw": 600000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-08",
+      "net_platform_receipts_krw": 600000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 500000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-09",
+      "net_platform_receipts_krw": 0,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 650000,
+      "separately_paid_tax_fee_krw": 100000
+    },
+    {
+      "month": "2027-10",
+      "net_platform_receipts_krw": 700000,
+      "other_cash_receipts_krw": 300000,
+      "operating_cash_paid_krw": 500000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-11",
+      "net_platform_receipts_krw": 850000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 650000,
+      "separately_paid_tax_fee_krw": 0
+    },
+    {
+      "month": "2027-12",
+      "net_platform_receipts_krw": 400000,
+      "other_cash_receipts_krw": 0,
+      "operating_cash_paid_krw": 700000,
+      "separately_paid_tax_fee_krw": 150000
+    }
+  ]
+}
