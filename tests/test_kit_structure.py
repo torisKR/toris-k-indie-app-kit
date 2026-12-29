@@ -15,7 +15,7 @@ NAMES = {
     "kr-play-console", "monorepo-pipeline", "ui-graphics-design",
     "original-imagegen", "pixel-sprite-pipeline", "validation-growth-strategy",
     "marketing-content", "proposal-business-plan", "quote-pnl-workbook",
-    "launch-ops-support",
+    "launch-ops-support", "pricing-scenario",
 }
 LINKS = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
@@ -25,7 +25,7 @@ class KitStructure(unittest.TestCase):
         skills = sorted(ROOT.glob("skills/*/SKILL.md"))
         self.assertEqual({p.parent.name for p in skills}, NAMES)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("14가지", readme)
+        self.assertIn("15가지", readme)
         targets = LINKS.findall(readme)
         for path in skills:
             with self.subTest(skill=path.parent.name):

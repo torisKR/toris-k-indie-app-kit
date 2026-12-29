@@ -1,6 +1,6 @@
 # Toris K-Indie App Kit
 
-**한국 1인 앱·게임 개발자를 위한 14가지 AI 스킬과 읽기 전용 로컬 출시 준비 도구.**
+**한국 1인 앱·게임 개발자를 위한 15가지 AI 스킬과 읽기 전용 로컬 출시 준비 도구.**
 
 아이디어를 작게 검증하고, 실제 앱·게임의 디자인·에셋·개발·사업 운영을
 정리하여 출시 전 필요한 검토를 놓치지 않도록 돕습니다. 이 저장소는
@@ -11,7 +11,7 @@ AI 에이전트용 한국어 작업 가이드, 합성 실습 자료, Python CLI�
 사용자·매출·승인·사용권에 대한 실제 증빙으로 사용할 수 없습니다.
 
 A Korean-first, open-source toolkit for solo indie app and game creators:
-14 project-local agent skills, synthetic editable business examples, and
+15 project-local agent skills, synthetic editable business examples, and
 an offline declaration/path-metadata release planning CLI.
 
 ## 빠른 시작
@@ -57,7 +57,7 @@ Declaration/path metadata check only. No builds, tests, rights verification, sto
 권리의 진위, 플랫폼 심사/정산을 판단하지 않습니다. 신뢰할 수 있고 검사
 중 변경되지 않는 workspace만 지원하며 폐쇄된 보안 샌드박스가 아닙니다.
 
-## 14가지 스킬
+## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한
 스킬 파일을 에이전트에게 제공하거나 사용하는 에이전트의 문서화된
@@ -69,6 +69,7 @@ Declaration/path metadata check only. No builds, tests, rights verification, sto
 | 제품 기획 | [app-planning](skills/app-planning/SKILL.md) | 생산성·생활 앱 문제/MVP/화면과 검증 계획 |
 | 제품 기획 | [game-planning](skills/game-planning/SKILL.md) | 독자적 코어 루프, 버티컬 슬라이스 및 테스트 |
 | 사업성 | [business-model](skills/business-model/SKILL.md) | 가정이 명시된 수익 모델·비용·가격 검증 |
+| 사업성 | [pricing-scenario](skills/pricing-scenario/SKILL.md) | 가격·전환·비용 가정별 손익분기 XLSX |
 | 사업 준비 | [kr-business-setup](skills/kr-business-setup/SKILL.md) | 한국 사업자등록·업종·세무·신고 확인 목록 |
 | 출시 정책 | [kr-play-console](skills/kr-play-console/SKILL.md) | 실제 계정 및 테스트·정산·정상 이전 수동 게이트 |
 | 개발·검수 | [monorepo-pipeline](skills/monorepo-pipeline/SKILL.md) | 앱별 manifest, 읽기 전용 check/plan |
@@ -100,6 +101,11 @@ Declaration/path metadata check only. No builds, tests, rights verification, sto
 - [수식 있는 견적·손익 XLSX](skills/quote-pnl-workbook/assets/quote-synthetic.xlsx):
   `Assumptions`, `Quote`, `PnL` 시트와 예시 계산값을 제공합니다.
   수식 저장/현재 입력 계산과 Excel·LibreOffice의 수정 후 재계산은 별개입니다.
+- [가격·손익분기 XLSX](skills/pricing-scenario/assets/pricing-scenario.xlsx):
+  [합성 입력 JSON](skills/pricing-scenario/assets/scenario-input.json)과
+  [모델·검수 기준](skills/pricing-scenario/references/model-and-acceptance.md)을
+  제공합니다. 반복 판매형 앱·게임의 가정 비교용이며 견적·납품 손익과
+  구분합니다. 실제 수수료·세금·스토어 가격 변경이나 실적을 의미하지 않습니다.
 - [출시 런북](skills/launch-ops-support/references/example-launch-runbook.md),
   [지원 FAQ](skills/launch-ops-support/references/example-support-faq.md),
   [스프라이트 프레임 사양](skills/pixel-sprite-pipeline/references/walk-sheet.example.json).
@@ -111,6 +117,16 @@ python -B skills/quote-pnl-workbook/scripts/generate_workbook.py --output quote-
 ```
 
 0.10은 합성 입력 가정일 뿐 개인별 세무 판단이 아닙니다.
+
+가격 민감도 XLSX 예시 재현(표준 라이브러리, 새로운 파일 경로만 사용):
+
+```sh
+python -B skills/pricing-scenario/scripts/generate_workbook.py --input skills/pricing-scenario/assets/scenario-input.json --output pricing-demo.xlsx
+```
+
+세금 제외 KRW 모델의 가정 수수료율·반올림·전환율·비용만 계산하며,
+손익분기 불가능(`N/A`)과 실제 0을 구분합니다. 워크북의 계산 캐시와
+실제 편집 후 재계산은 별도 검수합니다.
 
 DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
 경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)
@@ -157,7 +173,8 @@ CI는 공식 Action을 SHA에 고정하고 read-only 권한, retained credential
 비활성화 상태에서 Ubuntu/Python 3.11, Windows/Python 3.12,
 macOS/Python 3.13의 실제 CLI·단위·합성 자료 하네스를 실행하도록
 설계했습니다. 의존성이 설치되지 않은 환경에서는 선택적 DOCX/PPTX/PDF
-재생성 테스트만 생략되며, 포함된 파일 구조 검증은 여전히 수행합니다.
+재생성 및 OpenPyXL 판독 테스트가 생략될 수 있으며, 포함된 파일 구조,
+표준 라이브러리 XLSX 수식·독립 산술 검증은 여전히 수행합니다.
 CI를 정의한 것과 실제 호스팅 CI 통과는 구분합니다.
 
 테스트는 합성 자료·실제 local command·파일 불변성과 구조/수식에 대한
