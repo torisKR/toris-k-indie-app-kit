@@ -135,6 +135,23 @@ python -B skills/launch-ops-support/scripts/plan_support_faq.py --input skills/l
 삭제·게시·계정 작업을 하지 않습니다.
 [한국어 내부 검토·안전한 FAQ 조사 계약](skills/launch-ops-support/references/support-faq-planning.md).
 
+### 에셋 사용 용도별 내부 권리 검토
+
+앱 내 포함, 공개 홍보, 편집 가능한 원본 재배포를 별개의 사람 검토
+대상으로 분리합니다. 익명 로컬 관리 번호와 출처·고지/조건 선언만
+비교하며 실제 파일·권리·계약·약관을 읽거나 판단하지 않습니다.
+
+```sh
+python -B skills/original-imagegen/scripts/plan_asset_usage_review.py --input skills/original-imagegen/assets/asset-usage-review-input.json --output json
+```
+
+[검토 필요 가상 입력](skills/original-imagegen/assets/asset-usage-review-input.json)은
+에셋 3개·요청 용도 5개·검토 항목 4개로 exit 1입니다.
+[검토 사유 없는 가상 입력](skills/original-imagegen/assets/asset-usage-review-declared.json)은
+에셋 1개·요청 용도 2개·큐 0개로 exit 0이지만 실제 권리/공개 승인은
+아닙니다. 입력의 미요청 용도는 미판정이며 사용 허용을 전이하지
+않습니다. [선언형 검토 계약·합성 실습](skills/original-imagegen/references/asset-usage-review.md).
+
 ## 15가지 스킬
 
 다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한

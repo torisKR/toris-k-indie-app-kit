@@ -33,6 +33,23 @@ description: 앱·게임에 넣을 오리지널 캐릭터, 배경, 컨셉 아트
 
 [권리 증빙 기록 예시](references/provenance-record.md)를 읽어 에셋마다 제작 주체, 도구/모델(확인 가능한 경우), 출처, 입력 권리 근거, 이용 조건·날짜, 별도 확인 필요 사항을 기록한다. AI가 생성했다는 이유만으로 퍼블릭 도메인/독점권/상업 사용 가능성을 선언하지 않는다. 파이프라인 manifest는 앱 소스 루트 기준 상대 `path`, `provenance: generated`, 확인 전 `license: null`, `evidence: null`, `review_state: pending`을 기록한다. 실제 증거를 보관하고 현재 스키마와 조건을 확인한 이후에만 상태를 변경한다.
 
+## 사용 용도별 선언 검토 (선택)
+
+실제 제작/권리 기록을 별도로 사람이 관리한 뒤 앱 포함, 공개 홍보,
+편집 원본 재배포의 선언을 구별하여 검토할 때
+[사용 용도별 검토 계약](references/asset-usage-review.md)을 사용합니다.
+
+```sh
+python -B skills/original-imagegen/scripts/plan_asset_usage_review.py --input skills/original-imagegen/assets/asset-usage-review-input.json --output json
+```
+
+가상 번호로만 구성된 합성 입력입니다. 실제 파일·계약·권리·라이선스
+문구·개인정보를 읽거나 출력하지 않습니다. 명시 요청 용도별 출처/조건/
+증거 참조 상태를 정리하고 다른 용도에서 허용을 추정하지 않습니다.
+exit 0은 제공 선언의 검토 조건에 해당하지 않는다는 뜻이지 실제 상업적
+이용, 공개·출시, 권리 승인이나 법률 판단이 아닙니다. 실제 근거 확인
+전에 manifest의 reviewed 상태로 바꾸거나 자료를 공개하지 않습니다.
+
 ### 완료 기준
 
 - [ ] 의도한 장면에 두고 크기·알파·잘림·실루엣을 실제로 확인했다.

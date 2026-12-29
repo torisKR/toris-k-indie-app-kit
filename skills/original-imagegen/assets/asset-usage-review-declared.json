@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "release": {"app": "orbit-garden", "target": "ios", "version": "1.2.0"},
+  "assets": [
+    {
+      "id": "asset-4", "media_kind": "image", "origin": "original", "source_ref": "source-4",
+      "uses": [
+        {"channel": "embedded_app", "review_state": "recorded_allow", "condition_state": "not_required", "evidence_ref": "evidence-4"},
+        {"channel": "public_promotion", "review_state": "recorded_allow", "condition_state": "recorded_complete", "evidence_ref": "evidence-5"}
+      ]
+    }
+  ]
+}
