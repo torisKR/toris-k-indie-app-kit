@@ -56,6 +56,27 @@ python -B skills/launch-ops-support/scripts/fingerprint_artifact.py --artifact s
 아닙니다. 경로/내용 출력이나 빌드·외부 업로드·실제 운영 기록 상태
 변경 없이 stdout 초안만 제공하고 사람이 근거를 검토합니다.
 
+## 관측 문의 집계로 FAQ 검토 계획 (선택)
+
+한 앱/버전/타깃의 사용자 제공 비식별 범주별 문의 및 미해결 건수에서
+내부 FAQ 조사와 지원 검토 항목을 정리하려면
+[지원 FAQ 계획 계약](references/support-faq-planning.md)과
+[가상 입력](assets/support-faq-input.json)을 사용합니다.
+
+```sh
+python -B skills/launch-ops-support/scripts/plan_support_faq.py --input skills/launch-ops-support/assets/support-faq-input.json --output json
+```
+
+미제공 범주는 0으로 채우지 않고 FAQ 상태는 사람이 선언합니다.
+양수 문의와 미확인/누락/초안 FAQ 또는 미해결 건수를 기준으로
+내부 검토 큐 및 범주별 안전한 한국어 최소 확인·검토 초안을 제공합니다.
+순서가 심각도·긴급성 또는 실제 SLA 판단은 아닙니다. 계정/결제/
+개인정보/데이터 분실은 권한 있는 사람의 확인 범위로 두며 실제 고객
+원문·티켓·개인정보·거래 ID·계정 비밀을 입력하거나 고객 응답 작성/발송,
+환불·복구·삭제·계정 조치·FAQ 게시는 수행하지 않습니다.
+exit 0은 제공 기록에 해당 검토 조건이 없을 뿐 실제 지원 완료 검증이
+아닙니다. exit 1은 검토 큐 또는 제공 문의 관측 없음입니다.
+
 ## 고객지원 FAQ
 
 질문을 고객의 문제, 필요한 확인 정보, 가능한 해결책, 다음 행동으로 작성한다. 비밀번호·결제정보·개인 식별자를 요구하지 않는다. 공개 이슈는 재현에 필요한 최소 정보만 받는다. 답변할 수 없는 환불/결제/보상·개인정보 삭제·계정 액세스 정책은 확인된 공식 문구/담당자 경로만 제공하고 확정되지 않은 약속을 하지 않는다.
