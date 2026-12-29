@@ -8,6 +8,7 @@ import random
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -352,6 +353,106 @@ runpy.run_path(script,run_name="__main__")
         self.assertIn(b"unable to write report",p.stderr)
         self.assertNotIn(b"Traceback",p.stderr)
         self.assertNotIn(b"Exception ignored",p.stderr)
+
+
+    def test_real_edited_artifact_remains_usable(self):
+        # Same benign lifecycle as the observed Windows 3.12.10 failure:
+        # edit an owned temporary artifact, finish edits, then observe bytes.
+        expected = EXAMPLE.read_bytes()
+        self.path.write_bytes(b"X" + expected[1:])
+        time.sleep(0.1)
+        self.path.write_bytes(expected)
+        os.utime(self.path, ns=(1_700_000_000_000_000_000, 1_700_000_000_000_000_000))
+        before = self.snap()
+        p = self.call(extra=("--expect-bytes", "109", "--expect-sha256", EXAMPLE_HASH))
+        self.report(p, 0, "expected_values_match", expected, sha=EXAMPLE_HASH, size=109)
+        self.assertEqual(self.snap(), before)
+
+    def test_cross_kind_windows_ctime_semantics_and_same_kind_guards(self):
+        # Deterministic synthetic stat semantics around real reads of only
+        # this owned file. This complements (not replaces) native Windows CI.
+        # Exact observed difference was descriptor ctime +100731100 ns with
+        # equal device, inode, size, mtime, birthtime and stable same-kind data.
+        code = r"""
+import importlib.util, json, os, sys
+from pathlib import Path
+from types import SimpleNamespace
+script, fixture, config = sys.argv[1:4]
+config=json.loads(config)
+args=sys.argv[4:]
+spec=importlib.util.spec_from_file_location("fingerprint_under_test",script)
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module._WINDOWS=config["windows"]
+original_lstat,original_open,original_fstat=Path.lstat,os.open,os.fstat
+selected=os.path.normcase(os.path.abspath(fixture))
+def is_selected(path):
+    return isinstance(path,(str,bytes,os.PathLike)) and os.path.normcase(os.path.abspath(os.fsdecode(path)))==selected
+path_count=fd_count=0; chosen_fd=None
+def frame(st,label):
+    attrs={k:getattr(st,k) for k in ("st_mode","st_dev","st_ino","st_size","st_mtime_ns","st_file_attributes") if hasattr(st,k)}
+    # Windows path uses creation time; descriptor uses ChangeTime in 3.12.
+    birth=123456789000
+    attrs["st_ctime_ns"]=birth+(100731100 if label.startswith("fd") and config["cross_ctime"] else 0)
+    if not config.get("old_win") and label!=config.get("missing_birth"):
+        attrs["st_birthtime_ns"]=birth
+    if config.get("mutation") and label==config["mutation"][0]:
+        field=config["mutation"][1];attrs[field]+=1
+    return SimpleNamespace(**attrs)
+def lstat(path,*a,**kw):
+    global path_count
+    result=original_lstat(path,*a,**kw)
+    if is_selected(path):
+        path_count+=1; return frame(result,"path_pre" if path_count==1 else "path_post")
+    return result
+def op(path,flags,*a,**kw):
+    global chosen_fd
+    fd=original_open(path,flags,*a,**kw)
+    if is_selected(path):chosen_fd=fd
+    return fd
+def fstat(fd):
+    global fd_count
+    result=original_fstat(fd)
+    if fd==chosen_fd:
+        fd_count+=1; return frame(result,"fd_pre" if fd_count==1 else "fd_post")
+    return result
+Path.lstat=lstat; os.open=op; os.fstat=fstat
+sys.argv=[script,*args]
+raise SystemExit(module.main())
+"""
+        cases = [
+            ("cross_ctime_only_windows", {"windows": True, "cross_ctime": True}, 0, None),
+            ("cross_ctime_only_posix", {"windows": False, "cross_ctime": True}, 2, b"changed before reading"),
+            ("old_windows_both_legacy_ctime_equal", {"windows": True, "cross_ctime": False, "old_win": True}, 0, None),
+            ("old_windows_legacy_ctime_differ", {"windows": True, "cross_ctime": True, "old_win": True},
+             2, b"changed before reading"),
+            ("one_missing_birthtime", {"windows": True, "cross_ctime": False, "missing_birth": "fd_pre"},
+             2, b"changed before reading"),
+            ("later_missing_birthtime", {"windows": True, "cross_ctime": True, "missing_birth": "fd_post"},
+             2, b"changed while reading"),
+        ]
+        for field in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_birthtime_ns"):
+            cases.append(("cross_" + field, {"windows": True, "cross_ctime": True,
+                         "mutation": ["fd_pre", field]}, 2, b"changed before reading"))
+        for side in ("path_post", "fd_post"):
+            for field in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_birthtime_ns"):
+                cases.append((side + "_" + field, {"windows": True, "cross_ctime": True,
+                             "mutation": [side, field]}, 2, b"changed while reading"))
+            cases.append(("posix_" + side + "_ctime", {"windows": False, "cross_ctime": False,
+                          "mutation": [side, "st_ctime_ns"]}, 2, b"changed while reading"))
+        expected = EXAMPLE.read_bytes()
+        before = self.snap()
+        for label, config, code_expected, reason in cases:
+            with self.subTest(label=label):
+                p = subprocess.run([sys.executable, "-B", "-c", code, str(SCRIPT), str(self.path),
+                                    json.dumps(config), *self.args(extra=("--expect-sha256", EXAMPLE_HASH))],
+                                   cwd=ROOT, capture_output=True, timeout=30)
+                if code_expected == 0:
+                    self.report(p, 0, "expected_values_match", expected, sha=EXAMPLE_HASH)
+                else:
+                    self.invalid(p)
+                    self.assertIn(reason, p.stderr)
+                self.assertEqual(self.snap(), before)
 
 
 if __name__=="__main__":

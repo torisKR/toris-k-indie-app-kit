@@ -107,7 +107,17 @@ OS의 파이프/리디렉션 출력 오류 시 일부 출력 전송이 발생할
 명시 파일 leaf의 존재, 정규 파일 타입, 링크/reparse 여부와 크기를
 먼저 확인합니다. 읽기 전후 파일 및 경로의 메타데이터
 (장치·inode·크기·수정 시각·ctime)와 실제 읽은 바이트 수가 일치하지
-않으면 보고서 없이 거부합니다. 파일을 실행·압축 해제·파싱하지 않고,
+않으면 보고서 없이 거부합니다. Windows의 CPython 3.12에서는
+경로의 ctime과 열린 파일의 ctime이 서로 다른 종류의 시각일 수 있으므로
+경로↔열린 파일 간에는 공통 장치·inode·크기·수정 시각과 birthtime(생성 시각,
+제공되는 경우)을 대조합니다. 같은 종류의 관측(읽기 전후 경로끼리,
+열린 파일끼리)은 ctime과 제공된 birthtime도 각각 비교합니다. Windows
+Python 3.11처럼 birthtime이 없으면 양쪽의 기존 ctime 비교를 유지하며,
+한쪽만 birthtime이 제공되면 거부합니다. POSIX의 기존 ctime 비교는
+동일하게 유지합니다.
+[Python 3.12 Windows stat 설명](https://docs.python.org/3.12/library/os.html#os.stat_result)과
+[CPython 3.12.10의 경로 stat 구현](https://github.com/python/cpython/blob/v3.12.10/Modules/posixmodule.c#L2139-L2164)을
+참고하세요. 파일을 실행·압축 해제·파싱하지 않고,
 최대 1 MiB씩 streaming SHA-256을 적용합니다. EOF 확인 시 cap을
 초과한 입력은 첫 초과 바이트에서 중단하므로 최대 cap+1바이트를 읽습니다.
 상위 경로와 실행 중 파일을 신뢰할 수 있고 변경되지 않는다는 전제입니다.

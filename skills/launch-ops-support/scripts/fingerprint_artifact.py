@@ -14,6 +14,7 @@ MIB = 1024 * 1024
 DEFAULT_MAX = 512 * MIB
 HARD_MAX = 2048 * MIB
 CHUNK = MIB
+_WINDOWS = os.name == "nt"
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", re.ASCII)
 COMPONENT = r"(?:0|[1-9][0-9]{0,8})"
 VERSION = re.compile(rf"{COMPONENT}\.{COMPONENT}\.{COMPONENT}", re.ASCII)
@@ -98,9 +99,33 @@ def regular(st):
     return stat.S_ISREG(st.st_mode) and not (getattr(st, "st_file_attributes", 0) & reparse)
 
 
+def identity(st):
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns
+
+
 def signature(st):
-    # Metadata consistency checks, not an attestation or race-proof sandbox.
-    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+    # Same-kind path/path or descriptor/descriptor observations retain
+    # ctime, with the separate creation time on Windows where available.
+    # These are metadata consistency checks, not an attestation or sandbox.
+    value = identity(st) + (st.st_ctime_ns,)
+    if _WINDOWS:
+        value += (getattr(st, "st_birthtime_ns", None),)
+    return value
+
+
+def cross_signature(st):
+    # CPython 3.12 Windows path stat/lstat reports creation time as ctime
+    # for compatibility, whereas fstat may report FileBasicInfo.ChangeTime
+    # as ctime. They are different quantities, not evidence of a mutation.
+    # Separate the field names so a missing birthtime on one observation
+    # cannot be compared as if it were the same timestamp. Earlier Windows
+    # Python (3.11) lacks birthtime and both APIs use legacy creation time.
+    if _WINDOWS:
+        birth = getattr(st, "st_birthtime_ns", None)
+        if birth is not None:
+            return identity(st) + ("birthtime", birth)
+        return identity(st) + ("ctime", st.st_ctime_ns)
+    return signature(st)
 
 
 def require_regular(st):
@@ -128,7 +153,7 @@ def fingerprint(path, cap):
             opened = os.fstat(stream.fileno())
             require_regular(opened)
             count_allowed(opened.st_size, cap)
-            if signature(opened) != signature(initial):
+            if cross_signature(opened) != cross_signature(initial):
                 raise InputError("artifact metadata changed before reading")
             hasher = hashlib.sha256()
             count = 0
@@ -145,7 +170,8 @@ def fingerprint(path, cap):
             require_regular(after)
             require_regular(final)
             if (count != opened.st_size or signature(after) != signature(opened)
-                    or signature(final) != signature(opened)):
+                    or signature(final) != signature(initial)
+                    or cross_signature(final) != cross_signature(after)):
                 raise InputError("artifact changed while reading")
             return count, hasher.hexdigest()
     except InputError:
