@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source_status": "synthetic_demo",
+  "app": "demo-orbit",
+  "window": {"start_date": "2026-12-01", "end_date": "2026-12-20"},
+  "notes": {
+    "recruitment": "recorded",
+    "target_audience": "recorded",
+    "app_value": "recorded",
+    "first_year_install_estimate": "unknown",
+    "readiness_basis": "missing"
+  },
+  "features": [
+    {"feature": "puzzle-loop", "usage": "observed", "behavior": "matches"},
+    {"feature": "settings", "usage": "observed", "behavior": "differs"},
+    {"feature": "offline-mode", "usage": "unknown", "behavior": "unknown"}
+  ],
+  "feedback_collection": {"status": "observed", "channels": ["play-feedback", "conversation"]},
+  "feedback": [
+    {
+      "theme": "settings-back", "feature": "settings",
+      "kind": "usability", "channel": "play-feedback", "date": "2026-12-04", "build": 101,
+      "change": {"status": "changed", "date": "2026-12-06", "build": 102},
+      "recheck": {"status": "passed", "date": "2026-12-08", "build": 102}
+    },
+    {
+      "theme": "offline-save", "feature": "offline-mode",
+      "kind": "bug", "channel": "conversation", "date": "2026-12-09", "build": 102,
+      "change": {"status": "pending", "date": "2026-12-10", "build": null},
+      "recheck": null
+    },
+    {
+      "theme": "puzzle-flow", "feature": "puzzle-loop",
+      "kind": "praise", "channel": "play-feedback", "date": "2026-12-05", "build": 101,
+      "change": {"status": "not_needed", "date": "2026-12-06", "build": null},
+      "recheck": null
+    }
+  ]
+}
