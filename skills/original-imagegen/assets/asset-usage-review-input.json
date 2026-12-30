@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "release": {"app": "orbit-garden", "target": "android", "version": "1.2.0"},
+  "assets": [
+    {
+      "id": "asset-1", "media_kind": "sprite", "origin": "generated", "source_ref": "source-1",
+      "uses": [
+        {"channel": "embedded_app", "review_state": "recorded_allow", "condition_state": "recorded_complete", "evidence_ref": "evidence-1"},
+        {"channel": "public_promotion", "review_state": "unreviewed", "condition_state": "unknown", "evidence_ref": null},
+        {"channel": "source_redistribution", "review_state": "recorded_deny", "condition_state": "outstanding", "evidence_ref": "evidence-2"}
+      ]
+    },
+    {
+      "id": "asset-2", "media_kind": "font", "origin": "third_party", "source_ref": "source-2",
+      "uses": [
+        {"channel": "embedded_app", "review_state": "recorded_allow", "condition_state": "outstanding", "evidence_ref": "evidence-3"}
+      ]
+    },
+    {
+      "id": "asset-3", "media_kind": "audio", "origin": "unknown", "source_ref": null,
+      "uses": [
+        {"channel": "embedded_app", "review_state": "unreviewed", "condition_state": "unknown", "evidence_ref": null}
+      ]
+    }
+  ]
+}
