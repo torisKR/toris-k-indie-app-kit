@@ -1,0 +1,17 @@
+Transaction Type,Merchant Currency,Amount (Merchant Currency)
+Charge,KRW,10000.00
+Charge,KRW,10000.00
+Charge refund,KRW,-2000.00
+Charge refund,KRW,-500.00
+Google fee,KRW,-1500.00
+Google fee,KRW,-1500.00
+Google fee refund,KRW,300.00
+Tax,KRW,-100.00
+Charge rebill,KRW,2000.00
+Tax rebill,KRW,0.00
+Adjustment,KRW,20.50
+Adjustment,KRW,-10.50
+Unknown synthetic type,KRW,-25.50
+Charge,USD,12.34
+Charge,USD,5.66
+Charge refund,USD,-2.34

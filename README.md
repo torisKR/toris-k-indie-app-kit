@@ -249,6 +249,11 @@ python -B skills/business-model/scripts/generate_cashflow_workbook.py --input sk
 실제 지급 시점에 대한 명시적 가정만 계산합니다. 세율·요율을 자동으로
 적용하지 않으며 월중 부족이나 12개월 이후를 판단하지 않습니다.
 
+Google Play 수익 보고서 월별 검토는
+[원본 주문 정보 없이 세 열만 집계하는 수동 피벗 실습](skills/business-model/references/play-earnings-projection.md)과
+[합성 CSV](skills/business-model/assets/play-earnings-projection-demo.csv)에서 시작하세요.
+유형·통화별 제공 금액 집계이며 실제 입금 기대액 계산은 하지 않습니다.
+
 사용자가 제공한 정산 순액/실제 관측 입금 대조(표준 라이브러리, stdout만):
 
 ```sh
