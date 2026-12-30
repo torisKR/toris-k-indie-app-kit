@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_status": "self_reported",
+  "app": "replace-with-app-label",
+  "window": {"start_date": null, "end_date": null},
+  "notes": {
+    "recruitment": "unknown",
+    "target_audience": "unknown",
+    "app_value": "unknown",
+    "first_year_install_estimate": "unknown",
+    "readiness_basis": "unknown"
+  },
+  "features": [],
+  "feedback_collection": {"status": "unknown", "channels": []},
+  "feedback": []
+}

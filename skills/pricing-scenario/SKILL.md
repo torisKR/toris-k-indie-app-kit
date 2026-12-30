@@ -16,8 +16,26 @@ description: 인디 앱·게임 유료화의 가격·전환율·방문자·비�
 
 [합성 입력](assets/scenario-input.json)과 [실제 XLSX 예시](assets/pricing-scenario.xlsx)를 제공한다. 이 숫자는 가상 KRW 시나리오이며 플랫폼 정책이나 실제 판매량이 아니다. 표준 라이브러리만 사용한다.
 
+활성화된 이 `SKILL.md`의 부모 디렉터리를 스킬 루트로 사용한다.
+설치 위치가 Kit의 `skills/pricing-scenario`, Codex 프로젝트의
+`.agents/skills/pricing-scenario`, Claude Code 프로젝트의
+`.claude/skills/pricing-scenario` 등 어디든 그 루트의 `scripts/`와
+`assets/`를 읽는다. Python 3.11 이상으로 검토한 로컬 생성기를 실행한다.
+전체 Kit, 네트워크 연결, 별도 패키지가 필요하지 않다. 출력은 사용자와
+합의한 프로젝트 내부의 새 XLSX 경로여야 하며 덮어쓰지 않는다.
+
+Kit 저장소 루트에 있는 경우의 명령:
+
 ```sh
 python -B skills/pricing-scenario/scripts/generate_workbook.py --input skills/pricing-scenario/assets/scenario-input.json --output pricing-demo.xlsx
+```
+
+프로젝트에 복사해 사용한다면 위 두 입력 경로의
+`skills/pricing-scenario`를 실제 활성 스킬 루트로 바꾼다. 프로젝트
+루트에 그 폴더가 없다면 활성 `SKILL.md`의 실제 부모 경로를 명시한다.
+`tests/` 하네스는 전체 Kit 체크아웃에서만 별도로 실행한다.
+
+```sh
 python -B -m unittest discover -s tests -p test_pricing_scenario.py
 ```
 

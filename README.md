@@ -15,11 +15,38 @@ A Korean-first, open-source toolkit for solo indie app and game creators:
 offline declaration/path-metadata release planning, and an opt-in local-only
 web prototype scaffold.
 
-## 빠른 시작
+## 처음이라면: 내 앱 가격을 정하기 전에
 
-Python 3.11 이상이 필요합니다. CLI와 기본 하네스는 표준 라이브러리만
-사용합니다. 저장소 루트에서 실행하세요. `-B`는 Python import cache
-생성을 방지합니다.
+3,500원과 4,900원, 어느 가격이 고정비를 감당할 수 있을까요? 같은
+기간의 전환율·비용을 입력하면 수식이 살아 있는 손익분기 XLSX로
+비교할 수 있습니다. [완성된 가상 XLSX 먼저 보기](skills/pricing-scenario/assets/pricing-scenario.xlsx).
+
+**[Codex / Claude Code에서 가격 스킬 하나 설치하고 XLSX 만들기](docs/FIRST_SKILL.md)**:
+기존 앱 프로젝트에서도 전체 Kit를 설치하지 않고 실행할 수 있는
+첫 실습입니다. 가상 입력의 직접 로컬 생성에는 계정·API 키·pip 설치가
+필요하지 않으며, 다른 스킬의 추가 의존성은 각 안내에서 별도로 확인하세요.
+
+**Google Play 비공개 테스트 중이라면:**
+[의견 → 변경 빌드 → 재검증 기록 검토 실습](skills/kr-play-console/references/closed-test-record-review.md).
+비식별 기록에서 누락·상충을 확인하고 [합성 데모](skills/kr-play-console/assets/closed-test-demo.json)와
+[빈 입력 양식](skills/kr-play-console/assets/closed-test-blank.json)으로 시작하세요.
+테스터 모집이나 참여 확인, 생산 액세스 승인·자동 신청 도구는 아닙니다.
+
+## CLI 빠른 시작: 출시 준비 검사
+
+Git과 Python 3.11 이상이 필요합니다. 먼저 신뢰할 수 있는 새 경로에
+소스를 복제하고 내용을 확인하세요. CLI와 기본 하네스는 표준
+라이브러리만 쓰며 Kit 저장소 루트에서 실행합니다.
+`-B`는 Python import cache 생성을 방지합니다.
+
+```sh
+git clone --depth 1 https://github.com/torisKR/toris-k-indie-app-kit.git
+cd toris-k-indie-app-kit
+```
+
+아래 `python`은 Python 3.11 이상을 가리켜야 합니다. macOS/Linux에서는
+`python3`, Windows PowerShell에서 Python Launcher를 쓰면 `py -3`로
+바꿀 수 있습니다.
 
 ```sh
 python -B -m kindie_kit check --workspace examples/workspace --manifest manifest.json
@@ -154,10 +181,11 @@ python -B skills/original-imagegen/scripts/plan_asset_usage_review.py --input sk
 
 ## 15가지 스킬
 
-다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한
-스킬 파일을 에이전트에게 제공하거나 사용하는 에이전트의 문서화된
-로컬 스킬 로더에 연결하세요. 자동 설치·도구 설치·외부 서비스 연결은
-이 저장소에서 실행하지 않습니다.
+다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다.
+[프로젝트에 가격 스킬 하나를 복사하는 첫 실습](docs/FIRST_SKILL.md)처럼
+필요한 스킬의 전체 폴더를 사용하는 에이전트의 문서화된 로컬 스킬
+경로에 연결하세요. 일부 스킬은 Kit의 CLI·문서 또는 추가 도구가
+필요합니다. 자동 설치·도구 설치·외부 서비스 연결은 실행하지 않습니다.
 
 | 영역 | 스킬 | 실제 산출물 |
 | --- | --- | --- |
@@ -238,6 +266,11 @@ python -B skills/business-model/scripts/generate_cashflow_workbook.py --input sk
 실제 지급 시점에 대한 명시적 가정만 계산합니다. 세율·요율을 자동으로
 적용하지 않으며 월중 부족이나 12개월 이후를 판단하지 않습니다.
 
+Google Play 수익 보고서 월별 검토는
+[원본 주문 정보 없이 세 열만 집계하는 수동 피벗 실습](skills/business-model/references/play-earnings-projection.md)과
+[합성 CSV](skills/business-model/assets/play-earnings-projection-demo.csv)에서 시작하세요.
+유형·통화별 제공 금액 집계이며 실제 입금 기대액 계산은 하지 않습니다.
+
 사용자가 제공한 정산 순액/실제 관측 입금 대조(표준 라이브러리, stdout만):
 
 ```sh
@@ -278,6 +311,21 @@ python -B skills/validation-growth-strategy/scripts/summarize_campaign.py --inpu
 지난 사용자 제공 코호트 집계만 사용하고, 누락과 실제 0 및 분모 0을
 구분합니다. 실적 검증·CAC 보장·광고 집행은 하지 않습니다.
 [관측 집계·산술 검수 계약](skills/validation-growth-strategy/references/campaign-observation.md).
+
+프로토타입 핵심 과업 관측 비교(표준 라이브러리, stdout만):
+
+```sh
+python -B skills/validation-growth-strategy/scripts/review_prototype_experiment.py --input skills/validation-growth-strategy/assets/prototype-experiment-met.json --output json
+```
+
+[충족 가상 입력](skills/validation-growth-strategy/assets/prototype-experiment-met.json)은
+기준 80/100, 후보 90/100 완료 시도 및 후보 오류 신호 5/100으로 사용자
+선언 기준을 충족해 exit 0입니다. [미달 가상 입력](skills/validation-growth-strategy/assets/prototype-experiment-unmet.json)과
+[관측 부족 입력](skills/validation-growth-strategy/assets/prototype-experiment-insufficient.json)은
+exit 1입니다. 선언 계획 날짜와 동일 관측창, 최소 시도와 정확한 분수
+기준을 사용하며 실제 0과 미제공을 분리합니다. 무작위 배정·유의성·인과·
+시장 성공 및 출시를 검증하거나 실제 실험을 실행하지 않습니다.
+[과업 비교 계약·합성 실습](skills/validation-growth-strategy/references/prototype-experiment-review.md).
 
 DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
 경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)

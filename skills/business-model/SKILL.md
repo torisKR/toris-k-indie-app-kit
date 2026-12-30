@@ -44,6 +44,13 @@ python -B skills/business-model/scripts/generate_cashflow_workbook.py --input sk
 처리나 적정 현금 수준을 보장하지 않습니다. 입금 순액에 이미 반영된 비용을
 다시 차감하지 않고 적용 금액 및 시점은 실제 자료에서 별도 확인합니다.
 
+## Google Play 월별 수익 보고서 수동 검토 (선택)
+
+[세 열만 남기는 비식별 집계 실습과 가상 CSV](references/play-earnings-projection.md)를
+참고합니다. 유형·판매자 통화별 제공 금액만 집계하고 미확인 유형은 검토용으로
+남깁니다. 원본 주문 ID/구매자 정보, 자동 수집, 환산이나 실제 지급액 계산은
+하지 않으며 아래 정산 대조 입력과 구분합니다.
+
 ## 제공된 정산 명세서와 실제 관측 입금 대조 (선택)
 
 예정 현금흐름과 달리 명세서에서 직접 선택한 KRW 순입금 기대액과

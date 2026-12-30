@@ -33,6 +33,24 @@ python -B skills/validation-growth-strategy/scripts/summarize_campaign.py --inpu
 CAC/수익 보장 및 광고 집행을 의미하지 않습니다. 실제 데이터 수집·
 개인정보 처리·광고 변경·발행은 실행하지 않습니다.
 
+## 프로토타입 핵심 과업 비교 기록 (선택)
+
+한 앱/게임의 기준 및 후보 과업 시도를 비교할 때, 사람의 이전 계획
+날짜 선언과 같은 관측창, 사전에 정한 최소 시도 수/완료율/차이/오류
+신호율 기준과 비식별 관측 집계만 사용합니다.
+[과업 비교 계약](references/prototype-experiment-review.md)과
+[가상 입력](assets/prototype-experiment-met.json)을 확인하세요.
+
+```sh
+python -B skills/validation-growth-strategy/scripts/review_prototype_experiment.py --input skills/validation-growth-strategy/assets/prototype-experiment-met.json --output json
+```
+
+0 분모와 미제공을 구분하며 정수 교차곱으로 기준을 비교합니다.
+exit 0은 제공 자료에서 사람이 설정한 기준만 충족했다는 뜻입니다.
+실제 관측/계획의 진위, 독립성, 무작위 배정, 통계적 유의성, 인과 효과,
+시장 성공, 출시 결정은 판단하지 않으며 실제 실험/광고/SDK 설치를
+하지 않습니다. 사용자별 로그나 식별자/개인정보는 입력하지 않습니다.
+
 ## 90일 로드맵 예시
 
 | 기간 | 가장 큰 위험 | 실험/결과물 | 검토 기준 |
