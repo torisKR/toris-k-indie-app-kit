@@ -262,6 +262,21 @@ python -B skills/validation-growth-strategy/scripts/summarize_campaign.py --inpu
 구분합니다. 실적 검증·CAC 보장·광고 집행은 하지 않습니다.
 [관측 집계·산술 검수 계약](skills/validation-growth-strategy/references/campaign-observation.md).
 
+프로토타입 핵심 과업 관측 비교(표준 라이브러리, stdout만):
+
+```sh
+python -B skills/validation-growth-strategy/scripts/review_prototype_experiment.py --input skills/validation-growth-strategy/assets/prototype-experiment-met.json --output json
+```
+
+[충족 가상 입력](skills/validation-growth-strategy/assets/prototype-experiment-met.json)은
+기준 80/100, 후보 90/100 완료 시도 및 후보 오류 신호 5/100으로 사용자
+선언 기준을 충족해 exit 0입니다. [미달 가상 입력](skills/validation-growth-strategy/assets/prototype-experiment-unmet.json)과
+[관측 부족 입력](skills/validation-growth-strategy/assets/prototype-experiment-insufficient.json)은
+exit 1입니다. 선언 계획 날짜와 동일 관측창, 최소 시도와 정확한 분수
+기준을 사용하며 실제 0과 미제공을 분리합니다. 무작위 배정·유의성·인과·
+시장 성공 및 출시를 검증하거나 실제 실험을 실행하지 않습니다.
+[과업 비교 계약·합성 실습](skills/validation-growth-strategy/references/prototype-experiment-review.md).
+
 DOCX/PPTX/PDF 재생성은 선택 사항입니다. 격리된 환경에서 설치가 허용된
 경우에만 [직접 의존성 파일](skills/proposal-business-plan/requirements.txt)
 (`python-docx==1.2.0`, `python-pptx==1.0.2`, `reportlab==4.4.10`)을
