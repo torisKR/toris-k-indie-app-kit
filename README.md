@@ -15,11 +15,32 @@ A Korean-first, open-source toolkit for solo indie app and game creators:
 offline declaration/path-metadata release planning, and an opt-in local-only
 web prototype scaffold.
 
-## 빠른 시작
+## 처음이라면: 내 앱 가격을 정하기 전에
 
-Python 3.11 이상이 필요합니다. CLI와 기본 하네스는 표준 라이브러리만
-사용합니다. 저장소 루트에서 실행하세요. `-B`는 Python import cache
-생성을 방지합니다.
+3,500원과 4,900원, 어느 가격이 고정비를 감당할 수 있을까요? 같은
+기간의 전환율·비용을 입력하면 수식이 살아 있는 손익분기 XLSX로
+비교할 수 있습니다. [완성된 가상 XLSX 먼저 보기](skills/pricing-scenario/assets/pricing-scenario.xlsx).
+
+**[Codex / Claude Code에서 가격 스킬 하나 설치하고 XLSX 만들기](docs/FIRST_SKILL.md)**:
+기존 앱 프로젝트에서도 전체 Kit를 설치하지 않고 실행할 수 있는
+첫 실습입니다. 가상 입력의 직접 로컬 생성에는 계정·API 키·pip 설치가
+필요하지 않으며, 다른 스킬의 추가 의존성은 각 안내에서 별도로 확인하세요.
+
+## CLI 빠른 시작: 출시 준비 검사
+
+Git과 Python 3.11 이상이 필요합니다. 먼저 신뢰할 수 있는 새 경로에
+소스를 복제하고 내용을 확인하세요. CLI와 기본 하네스는 표준
+라이브러리만 쓰며 Kit 저장소 루트에서 실행합니다.
+`-B`는 Python import cache 생성을 방지합니다.
+
+```sh
+git clone --depth 1 https://github.com/torisKR/toris-k-indie-app-kit.git
+cd toris-k-indie-app-kit
+```
+
+아래 `python`은 Python 3.11 이상을 가리켜야 합니다. macOS/Linux에서는
+`python3`, Windows PowerShell에서 Python Launcher를 쓰면 `py -3`로
+바꿀 수 있습니다.
 
 ```sh
 python -B -m kindie_kit check --workspace examples/workspace --manifest manifest.json
@@ -137,10 +158,11 @@ python -B skills/launch-ops-support/scripts/plan_support_faq.py --input skills/l
 
 ## 15가지 스킬
 
-다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다. 필요한
-스킬 파일을 에이전트에게 제공하거나 사용하는 에이전트의 문서화된
-로컬 스킬 로더에 연결하세요. 자동 설치·도구 설치·외부 서비스 연결은
-이 저장소에서 실행하지 않습니다.
+다음 스킬은 각각 독립적인 `SKILL.md`와 사용 범위를 제공합니다.
+[프로젝트에 가격 스킬 하나를 복사하는 첫 실습](docs/FIRST_SKILL.md)처럼
+필요한 스킬의 전체 폴더를 사용하는 에이전트의 문서화된 로컬 스킬
+경로에 연결하세요. 일부 스킬은 Kit의 CLI·문서 또는 추가 도구가
+필요합니다. 자동 설치·도구 설치·외부 서비스 연결은 실행하지 않습니다.
 
 | 영역 | 스킬 | 실제 산출물 |
 | --- | --- | --- |
