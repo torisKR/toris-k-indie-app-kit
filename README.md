@@ -26,6 +26,12 @@ web prototype scaffold.
 첫 실습입니다. 가상 입력의 직접 로컬 생성에는 계정·API 키·pip 설치가
 필요하지 않으며, 다른 스킬의 추가 의존성은 각 안내에서 별도로 확인하세요.
 
+**Google Play 비공개 테스트 중이라면:**
+[의견 → 변경 빌드 → 재검증 기록 검토 실습](skills/kr-play-console/references/closed-test-record-review.md).
+비식별 기록에서 누락·상충을 확인하고 [합성 데모](skills/kr-play-console/assets/closed-test-demo.json)와
+[빈 입력 양식](skills/kr-play-console/assets/closed-test-blank.json)으로 시작하세요.
+테스터 모집이나 참여 확인, 생산 액세스 승인·자동 신청 도구는 아닙니다.
+
 ## CLI 빠른 시작: 출시 준비 검사
 
 Git과 Python 3.11 이상이 필요합니다. 먼저 신뢰할 수 있는 새 경로에

@@ -17,11 +17,14 @@ description: 한국 기반 앱·게임 개발자의 Google Play 계정 유형, �
 
 - 계정 설정·정산: [계정과 판매자 검증 안내](references/identity-payments.md)
 - 신규 앱·게임 출시: [테스트·출시 준비와 앱 이전 체크리스트](references/release-transfer.md)
+- 실제 비공개 테스트 기록 정리: [비식별 의견→변경→재검증 기록 검토 CLI와 한영 사용 안내](references/closed-test-record-review.md). 기존 원자료를 사용하며 테스트 참여·제출·승인을 검증하지 않는다.
 - 정상 앱 이전: 같은 체크리스트의 이전 섹션을 읽고 실제 이전 이유와 원본·대상 계정/앱에 적용되는 조건을 분리한다.
 
 공식 페이지는 2026-12-29 (KST) 확인 기준이다. 실제 계정 등록, 정산 변경, 생산 트랙 제출 또는 이전을 결정하기 전 공식 정책의 최신 내용과 계정 상태를 다시 확인한다. 최신 정보를 확인할 수 없거나 계정별 문제가 남으면 `needs_verification`으로 처리한다. 영문 정책이 공식 집행 기준인 경우 최신 영문 문서를 우선한다.
 
-## 결과 형식 (로컬 준비 보고서)
+## 결과 형식 (계정·정책 로컬 준비 보고서)
+
+비공개 테스트 기록 검토 CLI는 연결된 사용 안내의 독립적인 결과 계약을 따릅니다.
 
 - `status`: `ready_for_owner_review` / `needs_verification` / `blocked`
 - `account_type`, `account_created_period`, `distribution_regions`, `monetization`: 공개 가능한 범주값만 사용
